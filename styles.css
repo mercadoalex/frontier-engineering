@@ -95,3 +95,6 @@ code { color: var(--accent); }
 #overview small { color: var(--muted); display: block; margin-bottom: 4px; }
 
 aside.notes { display: none; }
+
+.agenda li { font-size: 24px; }
+.srcs li { font-size: 17px; line-height: 1.25; margin-bottom: 8px; break-inside: avoid; }

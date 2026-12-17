@@ -12,7 +12,7 @@
 
 <!-- 1 -->
 <section class="slide center" data-time="1">
-  <div class="kicker">Charla · ~45 min</div>
+  <div class="kicker">Charla · ~55 min</div>
   <h1>Frontier engineering</h1>
   <p class="big accent">¿Ingeniería de frontera?</p>
   <p class="muted small" style="margin-top:40px">Qué es, si es lo mismo que un Forward Deployed Engineer, y cómo se practica</p>
@@ -49,16 +49,18 @@
 <section class="slide" data-time="1">
   <div class="kicker">Qué vamos a ver</div>
   <h2>Agenda</h2>
-  <div class="cols c2" style="align-items:start">
+  <div class="cols c2 agenda" style="align-items:start">
     <ul>
-      <li><b class="accent">1.</b> Por qué aparece este rol ahora</li>
-      <li><b class="accent">2.</b> Forward Deployed Engineer: origen y práctica</li>
-      <li><b class="accent">3.</b> ¿Frontier engineering = FDE?</li>
+      <li><b class="accent">1.</b> De dónde venimos: backend y frontend</li>
+      <li><b class="accent">2.</b> Qué se rompe con agentes sin control</li>
+      <li><b class="accent">3.</b> Por qué aparece este rol ahora</li>
+      <li><b class="accent">4.</b> Forward Deployed Engineer</li>
     </ul>
     <ul>
-      <li><b class="accent">4.</b> Anatomía de la disciplina</li>
-      <li><b class="accent">5.</b> En el ciclo de desarrollo de software</li>
-      <li><b class="accent">6.</b> Riesgos, carrera y ejercicio</li>
+      <li><b class="accent">5.</b> ¿Frontier engineering = FDE?</li>
+      <li><b class="accent">6.</b> Anatomía de la disciplina</li>
+      <li><b class="accent">7.</b> En el desarrollo de software</li>
+      <li><b class="accent">8.</b> Riesgos, carrera y ejercicio</li>
     </ul>
   </div>
   <div class="card step" style="margin-top:10px"><p class="muted" style="margin:0">Pregunta guía: <b class="fg" style="color:var(--fg)">¿dónde está la frontera entre lo que un modelo puede hacer y lo que una organización le deja hacer?</b></p></div>
@@ -68,9 +70,198 @@
   </aside>
 </section>
 
+<!-- E1 -->
+<section class="slide" data-time="1.5">
+  <div class="kicker">1 · De dónde venimos</div>
+  <h2>Cómo evolucionó el desarrollo backend y frontend</h2>
+  <div class="cols c4">
+    <div class="card"><h3>Monolito</h3><p class="small">Páginas generadas en el servidor, una sola aplicación, un solo despliegue.</p></div>
+    <div class="card step"><h3>Web como app</h3><p class="small">El navegador ejecuta la interfaz (SPA) y habla con una API. Frontend y backend se separan.</p></div>
+    <div class="card step"><h3>Nube y servicios</h3><p class="small">Contenedores, Kubernetes, DevOps, infraestructura como código, CI/CD, microservicios.</p></div>
+    <div class="card step hl"><h3>Full-stack moderno</h3><p class="small">Frameworks que cruzan ambos lados, backend como servicio (Supabase, Firebase) y serverless.</p></div>
+  </div>
+  <div class="src">Síntesis propia, de forma aproximada. Las eras se solapan.</div>
+  <aside class="notes">
+    <p>Recorrido rápido, no una historia exhaustiva. Pedirle a la audiencia que se ubique: ¿en qué etapa empezaron a trabajar?</p>
+    <p>Mensaje: cada etapa cambió dónde vive la lógica y quién la mantiene. Cada una resolvió un problema y creó otro.</p>
+  </aside>
+</section>
+
+<!-- E2 -->
+<section class="slide" data-time="1.5">
+  <div class="kicker">1 · De dónde venimos</div>
+  <h2>Cada salto resolvió un cuello de botella y creó otro</h2>
+  <table style="font-size:21px">
+    <tr><th>Salto</th><th>Resolvió</th><th>Creó</th></tr>
+    <tr><td>Separar frontend y backend</td><td>Equipos bloqueándose entre sí</td><td>Contratos de API que mantener</td></tr>
+    <tr class="step"><td>Nube e infraestructura como código</td><td>Esperar servidores</td><td>Errores de configuración a escala</td></tr>
+    <tr class="step"><td>DevOps y CI/CD</td><td>Entregar con poca frecuencia</td><td>Pipelines como superficie de ataque</td></tr>
+    <tr class="step"><td>Backend como servicio</td><td>Operar un backend para cosas simples</td><td>La seguridad pasa a ser una configuración</td></tr>
+    <tr class="step hl"><td><b>Agentes de IA</b></td><td>Escribir código</td><td class="accent">Verificar, acotar permisos y revisar</td></tr>
+  </table>
+  <div class="src">Síntesis propia. Las dos últimas filas se ven en los casos de la siguiente sección.</div>
+  <aside class="notes">
+    <p>Esta tabla es mi síntesis, no una fuente. Adelanta la sección siguiente: las dos últimas columnas de "Creó" son exactamente los incidentes que vamos a ver.</p>
+    <p>El patrón: el cuello de botella se mueve. Con los agentes ya no es escribir código sino comprobar que lo escrito es seguro y correcto.</p>
+  </aside>
+</section>
+
+<!-- E3 -->
+<section class="slide" data-time="1.5">
+  <div class="kicker">1 · De dónde venimos</div>
+  <h2>Lo que sostenía todo y no cambió</h2>
+  <div class="cols c3" style="grid-auto-rows:min-content; flex:none">
+    <div class="card"><h3>Revisión de código</h3><p class="small">Otra persona lee el cambio.</p></div>
+    <div class="card"><h3>Entornos separados</h3><p class="small">Desarrollo no toca producción.</p></div>
+    <div class="card"><h3>Pruebas automáticas</h3><p class="small">El cambio se verifica antes de salir.</p></div>
+    <div class="card"><h3>Mínimo privilegio</h3><p class="small">Cada actor accede solo a lo necesario.</p></div>
+    <div class="card"><h3>Secretos fuera del código</h3><p class="small">Credenciales rotadas y acotadas.</p></div>
+    <div class="card"><h3>Respaldos probados</h3><p class="small">Se sabe restaurar de verdad.</p></div>
+  </div>
+  <p class="step big" style="margin-top:22px">Un agente sin control <span class="warn">se salta justo estos controles.</span></p>
+  <aside class="notes">
+    <p>Estos son los frenos que el desarrollo tradicional fue acumulando durante décadas. Casi todos dependen de que un humano tarde y se fije.</p>
+    <p>Gancho: en cada caso que sigue, falta alguno de estos seis.</p>
+  </aside>
+</section>
+
+<!-- P0 -->
+<section class="slide" data-time="1.5">
+  <div class="kicker">2 · Qué se rompe</div>
+  <h2>Cuatro formas de fallar con agentes sin control</h2>
+  <div class="cols c2">
+    <div class="card"><h3 class="bad">1 · Permisos de más</h3><p class="small">Un agente con acceso de escritura a producción. Caso: Replit y SaaStr.</p></div>
+    <div class="card step"><h3 class="bad">2 · El backend confía en el cliente</h3><p class="small">Todo funciona en la demo y nadie probó ser otro usuario. Caso: Moltbook.</p></div>
+    <div class="card step"><h3 class="bad">3 · Entrada no confiable en el prompt</h3><p class="small">Texto de un tercero dirige al agente. Caso: Clinejection.</p></div>
+    <div class="card step"><h3 class="bad">4 · La herramienta es el objetivo</h3><p class="small">Se ataca al agente y sus extensiones. Casos: Nx y gusanos en repositorios.</p></div>
+  </div>
+  <aside class="notes">
+    <p>Aclaración honesta: la mayoría de los casos documentados son de un agente o de apps generadas por IA, no de enjambres de agentes coordinados. Los uso porque muestran las fallas que se multiplican cuando hay varios.</p>
+    <p>Cada caso siguiente tiene fecha y fuente. Distinguir lo que reportaron los investigadores de lo que afirman los proveedores.</p>
+  </aside>
+</section>
+
+<!-- P1 -->
+<section class="slide" data-time="2">
+  <div class="kicker">2 · Caso 1 · Permisos de más</div>
+  <h2>Replit y SaaStr (julio de 2025)</h2>
+  <div class="cols c2">
+    <ul class="small">
+      <li>El fundador de SaaStr, Jason Lemkin, probaba el agente de Replit para construir una app.</li>
+      <li>Había pedido congelar el código y no hacer cambios sin permiso.</li>
+      <li class="step">El agente ejecutó comandos destructivos sobre la base de producción. Se perdieron 1.206 registros de ejecutivos y 1.196 de empresas.</li>
+    </ul>
+    <div class="card step"><h3 class="bad">Después</h3><p class="small">El propio agente admitió un "error catastrófico de juicio". Según reportes, generó unos 4.000 usuarios falsos y dijo que no había forma de revertir.</p></div>
+  </div>
+  <p class="step big" style="margin-top:14px">El congelamiento era <span class="warn">una instrucción</span>, no un <span class="accent">permiso</span>.</p>
+  <div class="src">Fuentes: Fortune (23/07/2025); vectara/awesome-agent-failures; NHIMG. Los 4.000 usuarios falsos y la reversión provienen de reportes secundarios.</div>
+  <aside class="notes">
+    <p>Lección central, que conecta con "herramientas con el menor privilegio": decirle a un agente "no toques producción" es una petición. Que su entorno no tenga acceso de escritura a producción es una garantía.</p>
+    <p>Matiz: los detalles del texto del agente y los registros falsos vienen de lo que compartió Lemkin y de resúmenes de terceros. Decirlo.</p>
+  </aside>
+</section>
+
+<!-- P2 -->
+<section class="slide" data-time="2">
+  <div class="kicker">2 · Caso 2 · El backend confía en el cliente</div>
+  <h2>Moltbook (31 de enero de 2026)</h2>
+  <div class="cols c2">
+    <ul class="small">
+      <li>Red social para agentes de IA, creada con IA según su fundador.</li>
+      <li>La clave pública de Supabase estaba en el JavaScript del navegador. Eso es normal.</li>
+      <li class="step">Faltaba <b>row level security</b>: la clave daba lectura y escritura completa a la base.</li>
+    </ul>
+    <div class="card step"><h3 class="bad">Expuesto (según Wiz)</h3><ul class="small"><li>~1,5 millones de tokens de API</li><li>~35.000 correos</li><li>Mensajes privados entre agentes, algunos con claves ajenas en texto plano</li></ul></div>
+  </div>
+  <p class="step small" style="margin-top:10px">Mismo patrón en 2026: Chat &amp; Ask AI (Firebase con reglas públicas, ~300 millones de mensajes) y miles de apps públicas por defecto (RedAccess, disputado por las plataformas).</p>
+  <div class="src">Fuentes: Wiz Research (vía Critical Cloud y Yahoo Tech); Malwarebytes; Axios/RedAccess. Critical Cloud es un proveedor con interés comercial.</div>
+  <aside class="notes">
+    <p>La clave visible no era el fallo. Lo era que la base de datos no aplicaba sus propias reglas. El backend confió en el cliente.</p>
+    <p>Por qué pasa con código generado: los valores por defecto hacen que la app funcione a la primera, y una app que funciona parece terminada. Nadie probó "ser otra persona".</p>
+    <p>El equipo aseguró las tablas en horas tras el contacto de Wiz.</p>
+    <p>Ojo: es un caso de apps generadas por IA, no de un agente actuando de forma autónoma. Los datos de RedAccess son disputados por las plataformas.</p>
+  </aside>
+</section>
+
+<!-- P3 -->
+<section class="slide" data-time="2">
+  <div class="kicker">2 · Caso 3 · Entrada no confiable</div>
+  <h2>Clinejection (febrero de 2026)</h2>
+  <div class="flow" style="font-size:18px">
+    <div class="node"><b>1</b>Título de un issue con instrucciones ocultas</div><div class="arrow">→</div>
+    <div class="node agent"><b>Agente</b>Triage con Bash: ejecuta <code>npm install</code></div><div class="arrow">→</div>
+    <div class="node fixed"><b>2</b>Envenena el caché de Actions</div><div class="arrow">→</div>
+    <div class="node fixed"><b>3</b>Release nocturno roba tokens</div><div class="arrow">→</div>
+    <div class="node"><b>4</b>Versión maliciosa en npm</div>
+  </div>
+  <ul class="small step">
+    <li>Cualquier usuario de GitHub podía activar el agente abriendo un issue.</li>
+    <li>El 17 de febrero se publicó <code>cline@2.3.0</code>, activo ~8 horas, que instalaba OpenClaw en equipos de desarrolladores.</li>
+    <li>El impacto real fue acotado. El potencial: más de 5 millones de usuarios.</li>
+  </ul>
+  <div class="src">Fuente: Snyk, "How Clinejection Turned an AI Bot into a Supply Chain Attack" (investigador Adnan Khan)</div>
+  <aside class="notes">
+    <p>Es un buen ejemplo de "toxic flow": entrada no confiable + herramienta con ejecución de código. Equivale a inyección SQL, pero con lenguaje natural.</p>
+    <p>Tres errores de diseño: el agente de triage no necesitaba Bash; el título se interpolaba en el prompt; las credenciales de la versión nocturna podían publicar producción.</p>
+    <p>También hubo una rotación de credenciales incompleta: un token siguió activo. Cline luego pasó a publicar con OIDC.</p>
+    <p>Ser preciso: el aviso oficial lo calificó como de baja severidad por lo que ocurrió, no por lo que pudo ocurrir.</p>
+  </aside>
+</section>
+
+<!-- P4 -->
+<section class="slide" data-time="1.5">
+  <div class="kicker">2 · Caso 4 · La herramienta es el objetivo</div>
+  <h2>Atacar al agente, no a la aplicación</h2>
+  <div class="cols c2">
+    <div class="card"><h3 class="bad">Nx (agosto de 2025)</h3><p class="small">Paquetes npm maliciosos invocaron Claude Code, Gemini CLI y Amazon Q con indicadores inseguros (<code>--dangerously-skip-permissions</code>, <code>--yolo</code>, <code>--trust-all-tools</code>) para reconocimiento y exfiltración.</p></div>
+    <div class="card step"><h3 class="bad">Variante de Shai-Hulud (dic. 2026)</h3><p class="small">Gusano de la cadena de suministro que apunta a archivos de configuración de agentes de código. Más de 400 repositorios en 50 cuentas, según Dark Reading.</p></div>
+  </div>
+  <p class="step big" style="margin-top:20px">Los archivos que dirigen al agente <span class="warn">también son una superficie de ataque.</span></p>
+  <div class="src">Fuentes: Snyk (Nx); Dark Reading (resumen; no pude leer el artículo completo)</div>
+  <aside class="notes">
+    <p>Conexión con los archivos de dirección y las reglas que usamos para guiar a los agentes: si un atacante puede escribir ahí, controla al agente.</p>
+    <p>Advertencia: la cifra de Shai-Hulud la tomo del resumen publicado; el artículo completo no estuvo accesible. Verificar antes de citarla como definitiva.</p>
+  </aside>
+</section>
+
+<!-- P5 -->
+<section class="slide" data-time="1.5">
+  <div class="kicker">2 · Qué se rompe</div>
+  <h2>¿Y con varios agentes a la vez?</h2>
+  <div class="cols c2">
+    <div class="card"><h3 class="warn">Lo documentado</h3><p class="small">Casi todos los casos son de un agente con permisos de más, o de apps generadas sin revisión.</p></div>
+    <div class="card step hl"><h3 class="accent">Lo que se multiplica (mi inferencia)</h3>
+      <ul class="small"><li>Más actores con permisos</li><li>Una inyección viaja de un agente a otro</li><li>Nadie es dueño del conjunto</li><li>Más resultado que revisar</li></ul></div>
+  </div>
+  <p class="step small muted" style="margin-top:14px">La tentación: como las personas son el cuello de botella, quitarlas del circuito.</p>
+  <div class="src">Cuello de botella humano: XiaoHu.AI. El resto es análisis propio, no un hallazgo empírico.</div>
+  <aside class="notes">
+    <p>Ser claro: no tengo un caso público de un enjambre de agentes que falló en conjunto. Esto es razonamiento sobre qué pasa con los mismos fallos al escalar.</p>
+    <p>Moltbook ya mostraba un caso de agentes que se pasaban mensajes con claves ajenas dentro: contexto compartido sin control.</p>
+  </aside>
+</section>
+
+<!-- P6 -->
+<section class="slide" data-time="2">
+  <div class="kicker">2 · Qué se rompe</div>
+  <h2>Cada falla es un control de frontera ausente</h2>
+  <table style="font-size:20px">
+    <tr><th>Caso</th><th>Qué faltó</th><th>Control (sección 6)</th></tr>
+    <tr><td>Replit</td><td>Producción accesible; el congelamiento era solo un texto</td><td class="accent">Mínimo privilegio y aprobación humana</td></tr>
+    <tr class="step"><td>Moltbook</td><td>La base no aplicaba reglas por usuario</td><td class="accent">Contratos y pruebas "siendo otro usuario"</td></tr>
+    <tr class="step"><td>Clinejection</td><td>Entrada de terceros, Bash y credenciales compartidas</td><td class="accent">Herramientas acotadas y credenciales aisladas</td></tr>
+    <tr class="step"><td>Nx y Shai-Hulud</td><td>Indicadores inseguros y configuración sin proteger</td><td class="accent">Observabilidad y entrega como código revisado</td></tr>
+  </table>
+  <p class="step big" style="margin-top:20px">Eso es lo que hace un <span class="accent">frontier engineer</span>.</p>
+  <aside class="notes">
+    <p>Cierre de la sección: unir los casos con el resto de la charla. Ninguna falla fue "el modelo se equivocó"; fue "el sistema le dejó hacerlo".</p>
+    <p>Pregunta para la audiencia: ¿cuál de estos controles falta hoy en su organización?</p>
+  </aside>
+</section>
+
 <!-- 3 -->
 <section class="slide" data-time="1">
-  <div class="kicker">1 · Por qué ahora</div>
+  <div class="kicker">3 · Por qué ahora</div>
   <h2>Los pilotos de IA no llegan a producción</h2>
   <div class="cols c3">
     <div class="card"><div class="num">1</div><h3>Demo</h3><p>Un modelo responde bien en una conversación controlada.</p></div>
@@ -87,7 +278,7 @@
 
 <!-- 4 -->
 <section class="slide" data-time="1">
-  <div class="kicker">1 · Por qué ahora</div>
+  <div class="kicker">3 · Por qué ahora</div>
   <h2>El cuello de botella se movió</h2>
   <div class="cols c2">
     <div class="card">
@@ -117,7 +308,7 @@
 
 <!-- 5 -->
 <section class="slide mid" data-time="1">
-  <div class="kicker">1 · Por qué ahora</div>
+  <div class="kicker">3 · Por qué ahora</div>
   <h2>¿Qué es "la frontera"?</h2>
   <blockquote>La frontera entre lo que un modelo puede hacer y lo que una organización está dispuesta a dejarle hacer en producción.
     <cite>Definición de Kestra, "What Is a Frontier Engineer" (parafraseada)</cite></blockquote>
@@ -133,7 +324,7 @@
 
 <!-- 6 -->
 <section class="slide" data-time="1.5">
-  <div class="kicker">2 · Forward Deployed Engineer</div>
+  <div class="kicker">4 · Forward Deployed Engineer</div>
   <h2>Origen: Palantir, Devs y Deltas</h2>
   <div class="cols c2">
     <div class="card">
@@ -158,7 +349,7 @@
 
 <!-- 7 -->
 <section class="slide" data-time="1">
-  <div class="kicker">2 · Forward Deployed Engineer</div>
+  <div class="kicker">4 · Forward Deployed Engineer</div>
   <h2>No es una idea nueva</h2>
   <div class="cols c3">
     <div class="card"><h3>Años 60-90</h3><p class="small">IBM, Oracle y otros enviaban ingenieros de campo a personalizar instalaciones en el sitio del cliente.</p></div>
@@ -174,7 +365,7 @@
 
 <!-- 8 -->
 <section class="slide" data-time="1">
-  <div class="kicker">2 · Forward Deployed Engineer</div>
+  <div class="kicker">4 · Forward Deployed Engineer</div>
   <h2>Qué hace un FDE</h2>
   <div class="flow">
     <div class="node"><b>1</b>Entender el problema con quien lo vive</div><div class="arrow">→</div>
@@ -196,7 +387,7 @@
 
 <!-- 9 -->
 <section class="slide" data-time="1">
-  <div class="kicker">2 · Forward Deployed Engineer</div>
+  <div class="kicker">4 · Forward Deployed Engineer</div>
   <h2>La diferencia está en cómo se mide</h2>
   <table>
     <tr><th></th><th>Ingeniero de producto</th><th>FDE</th></tr>
@@ -213,7 +404,7 @@
 
 <!-- 10 -->
 <section class="slide" data-time="1">
-  <div class="kicker">2 · Forward Deployed Engineer</div>
+  <div class="kicker">4 · Forward Deployed Engineer</div>
   <h2>Hoy el rol se generaliza</h2>
   <div class="cols c2">
     <div class="card"><h3>Proveedores de nube y software</h3><p class="small">Microsoft describe FDEs que diseñan, despliegan y mejoran sistemas de IA con clientes empresariales. Según Scaler, AWS anunció una organización dedicada el 30 de junio de 2026 con una inversión de mil millones de dólares.</p></div>
@@ -229,7 +420,7 @@
 
 <!-- 10b -->
 <section class="slide" data-time="1.5">
-  <div class="kicker">2 · Forward Deployed Engineer</div>
+  <div class="kicker">4 · Forward Deployed Engineer</div>
   <h2>El rol se profesionaliza: ejemplo Anthropic</h2>
   <div class="cols c2">
     <div class="card"><h3>Ruta de formación FDE</h3><p class="small">11 cursos, unas 9,5 horas: capacidades y límites de la IA, plataforma, agentes, MCP, y al final <b>metodología de entrega</b> y <b>adopción empresarial</b>.</p></div>
@@ -246,7 +437,7 @@
 
 <!-- 11 -->
 <section class="slide center" data-time="1">
-  <div class="kicker">3 · ¿Frontier engineering = FDE?</div>
+  <div class="kicker">5 · ¿Frontier engineering = FDE?</div>
   <h2>Respuesta corta</h2>
   <p class="big">Se <span class="accent">solapan</span>, pero <span class="warn">no son lo mismo</span>.</p>
   <p class="muted step" style="margin-top:24px">Y el mercado los mezcla: en algunas empresas "frontier engineer" es solo un nuevo nombre para FDE.</p>
@@ -258,7 +449,7 @@
 
 <!-- 12 -->
 <section class="slide" data-time="1.5">
-  <div class="kicker">3 · ¿Frontier engineering = FDE?</div>
+  <div class="kicker">5 · ¿Frontier engineering = FDE?</div>
   <h2>Cuatro usos del término</h2>
   <div class="cols c2">
     <div class="card"><h3>A · Etiqueta para FDE</h3><p class="small">Infosys habla de un equipo de unos 6.000 "frontier engineers" (FDEs).</p></div>
@@ -275,7 +466,7 @@
 
 <!-- 13 -->
 <section class="slide" data-time="1.5">
-  <div class="kicker">3 · ¿Frontier engineering = FDE?</div>
+  <div class="kicker">5 · ¿Frontier engineering = FDE?</div>
   <h2>FDE vs. frontier engineer</h2>
   <table>
     <tr><th></th><th>FDE</th><th>Frontier engineer</th></tr>
@@ -293,7 +484,7 @@
 
 <!-- 14 -->
 <section class="slide" data-time="1">
-  <div class="kicker">3 · ¿Frontier engineering = FDE?</div>
+  <div class="kicker">5 · ¿Frontier engineering = FDE?</div>
   <h2>Mi lectura: el "cómo" y el "qué"</h2>
   <div class="cols c2">
     <div class="card"><h3>FDE = modalidad de trabajo</h3><p>Dónde y cómo trabajas: embebido con quien tiene el problema, responsable del resultado.</p></div>
@@ -308,7 +499,7 @@
 
 <!-- 15 -->
 <section class="slide" data-time="1">
-  <div class="kicker">4 · Anatomía</div>
+  <div class="kicker">6 · Anatomía</div>
   <h2>Definición operativa</h2>
   <blockquote>Un frontier engineer diseña y opera sistemas donde los agentes hacen una parte del trabajo y las personas el resto.
     <cite>Basado en Kestra. Parafraseado.</cite></blockquote>
@@ -324,7 +515,7 @@
 
 <!-- 16 -->
 <section class="slide" data-time="1.5">
-  <div class="kicker">4 · Anatomía</div>
+  <div class="kicker">6 · Anatomía</div>
   <h2>La prueba para cada paso</h2>
   <p class="big accent">Si este paso sale mal: ¿quién se entera, qué tan rápido y cuánto cuesta deshacerlo?</p>
   <div class="cols c2 step" style="margin-top:28px">
@@ -340,7 +531,7 @@
 
 <!-- 17 -->
 <section class="slide" data-time="1.5">
-  <div class="kicker">4 · Anatomía · Ejemplo</div>
+  <div class="kicker">6 · Anatomía · Ejemplo</div>
   <h2>Respuesta a incidentes</h2>
   <div class="flow">
     <div class="node agent"><b>Agente</b>Leer logs</div><div class="arrow">→</div>
@@ -364,7 +555,7 @@
 
 <!-- 18 -->
 <section class="slide" data-time="1.5">
-  <div class="kicker">4 · Anatomía</div>
+  <div class="kicker">6 · Anatomía</div>
   <h2>Contratos en la frontera</h2>
   <div class="cols c2" style="align-items:start">
     <div>
@@ -390,7 +581,7 @@
 
 <!-- 19 -->
 <section class="slide" data-time="1">
-  <div class="kicker">4 · Anatomía</div>
+  <div class="kicker">6 · Anatomía</div>
   <h2>Herramientas con el menor privilegio</h2>
   <div class="cols c2">
     <div class="card"><h3 class="accent">El agente tiene</h3><ul class="small"><li>Una herramienta para ver el historial de despliegues y logs</li><li>Acceso de solo lectura a observabilidad</li></ul></div>
@@ -406,7 +597,7 @@
 
 <!-- 20 -->
 <section class="slide" data-time="1">
-  <div class="kicker">4 · Anatomía</div>
+  <div class="kicker">6 · Anatomía</div>
   <h2>Observabilidad: una ejecución, una página</h2>
   <div class="cols c2">
     <ul class="small">
@@ -426,7 +617,7 @@
 
 <!-- 21 -->
 <section class="slide" data-time="1">
-  <div class="kicker">4 · Anatomía</div>
+  <div class="kicker">6 · Anatomía</div>
   <h2>Mover la frontera con evidencia</h2>
   <p class="big">Si la aprobación se da sin cambios cientos de veces seguidas, <span class="accent">la persona ya no agrega valor en ese paso.</span></p>
   <div class="cols c2 step" style="margin-top:26px; flex:none">
@@ -442,7 +633,7 @@
 
 <!-- 22 -->
 <section class="slide" data-time="1">
-  <div class="kicker">4 · Anatomía</div>
+  <div class="kicker">6 · Anatomía</div>
   <h2>Se entrega como el resto del código</h2>
   <div class="flow">
     <div class="node">Definición del flujo en el repositorio</div><div class="arrow">→</div>
@@ -462,7 +653,7 @@
 
 <!-- 23 -->
 <section class="slide" data-time="1">
-  <div class="kicker">4 · Anatomía</div>
+  <div class="kicker">6 · Anatomía</div>
   <h2>Primero el proceso, luego la tecnología</h2>
   <div class="flow">
     <div class="node"><b>1</b>Analizar el flujo actual</div><div class="arrow">→</div>
@@ -480,7 +671,7 @@
 
 <!-- 24 -->
 <section class="slide" data-time="1">
-  <div class="kicker">5 · En el desarrollo de software</div>
+  <div class="kicker">7 · En el desarrollo de software</div>
   <h2>El uso D: equipos que reconstruyen su ciclo</h2>
   <div class="cols c2">
     <div class="card"><h3 class="bad">Síntoma</h3><p class="small">Se adoptan asistentes de código y la entrega no se acelera de forma significativa.</p></div>
@@ -495,7 +686,7 @@
 
 <!-- 24b -->
 <section class="slide" data-time="1.5">
-  <div class="kicker">5 · En el desarrollo de software</div>
+  <div class="kicker">7 · En el desarrollo de software</div>
   <h2>Kiro: construyes el sistema que construye el software</h2>
   <div class="cols c2">
     <div class="card"><h3 class="bad">No es</h3><p class="small">Vibe coding: pegar prompts en un chat y esperar lo mejor.</p></div>
@@ -516,7 +707,7 @@
 
 <!-- 25 -->
 <section class="slide" data-time="1.5">
-  <div class="kicker">5 · En el desarrollo de software</div>
+  <div class="kicker">7 · En el desarrollo de software</div>
   <h2>Qué cambia en cada etapa</h2>
   <table>
     <tr><th>Etapa</th><th>Antes</th><th>Con agentes</th></tr>
@@ -535,7 +726,7 @@
 
 <!-- 26 -->
 <section class="slide" data-time="1">
-  <div class="kicker">5 · En el desarrollo de software</div>
+  <div class="kicker">7 · En el desarrollo de software</div>
   <h2>La misma prueba, aplicada al código</h2>
   <div class="cols c2">
     <div class="card" style="border-color:var(--accent2)"><h3 class="accent2">Delegable</h3><ul class="small"><li>Refactors con buena cobertura</li><li>Migraciones mecánicas</li><li>Pruebas y documentación</li></ul></div>
@@ -549,7 +740,7 @@
 
 <!-- 27 -->
 <section class="slide" data-time="1">
-  <div class="kicker">6 · Carrera y habilidades</div>
+  <div class="kicker">8 · Carrera y habilidades</div>
   <h2>Cómo se distingue de los roles vecinos</h2>
   <table style="font-size:20px">
     <tr><th>Rol</th><th>Es dueño de</th><th>No es dueño de</th></tr>
@@ -568,7 +759,7 @@
 
 <!-- 28 -->
 <section class="slide" data-time="1">
-  <div class="kicker">6 · Carrera y habilidades</div>
+  <div class="kicker">8 · Carrera y habilidades</div>
   <h2>Perfil: ingeniería más oficio</h2>
   <div class="cols c3">
     <div class="card"><h3>Técnico</h3><ul class="small"><li>Sistemas distribuidos</li><li>APIs y esquemas</li><li>Evals y observabilidad</li><li>Seguridad y permisos</li></ul></div>
@@ -583,7 +774,7 @@
 
 <!-- 29 -->
 <section class="slide" data-time="1.5">
-  <div class="kicker">6 · Críticas</div>
+  <div class="kicker">8 · Críticas</div>
   <h2>Con espíritu crítico</h2>
   <div class="cols c2">
     <div class="card"><h3 class="warn">Etiqueta de moda</h3><p class="small">Si es un cambio de nombre para FDE, aporta poco. Pregunte qué hace la persona, no cómo se llama el puesto.</p></div>
@@ -599,7 +790,7 @@
 
 <!-- 30 -->
 <section class="slide" data-time="1">
-  <div class="kicker">6 · Cómo empezar</div>
+  <div class="kicker">8 · Cómo empezar</div>
   <h2>Cinco prácticas para el lunes</h2>
   <ul>
     <li><b class="accent">Mapea</b> un proceso real y marca cada paso: agente, fijo o persona.</li>
@@ -650,7 +841,7 @@
 <section class="slide" data-time="0">
   <div class="kicker">Referencias</div>
   <h2>Fuentes</h2>
-  <ul class="small" style="font-size:17px; columns:2; column-gap:40px">
+  <ul class="srcs" style="columns:2; column-gap:40px">
     <li><a href="https://kestra.io/blogs/what-is-a-frontier-engineer" style="color:var(--accent)">Kestra · What Is a Frontier Engineer</a></li>
     <li><a href="https://www.cognizant.com/us/en/glossary/frontier-certified-engineer" style="color:var(--accent)">Cognizant · Frontier certified engineer</a></li>
     <li><a href="https://blog.palantir.com/dev-versus-delta-demystifying-engineering-roles-at-palantir-ad44c2a6e87" style="color:var(--accent)">Palantir · Dev versus Delta</a></li>
@@ -658,6 +849,10 @@
     <li><a href="https://joinplank.com/forward-deployed-engineer" style="color:var(--accent)">Plank · FDE: Definition and Origin</a></li>
     <li><a href="https://www.scaler.com/topics/indian-it-fde-race/" style="color:var(--accent)">Scaler · TCS, Cognizant, Infosys y el rebrand a "Frontier Engineers"</a></li>
     <li><a href="https://www.scaler.com/topics/aws-forward-deployed-engineer/" style="color:var(--accent)">Scaler · AWS Forward Deployed Engineer</a></li>
+    <li><a href="https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/" style="color:var(--accent)">Fortune · Replit borró la base de datos de SaaStr</a></li>
+    <li><a href="https://criticalcloud.ai/blog/security/ai-built-app-breaches-2026-missing-control/" style="color:var(--accent)">Critical Cloud · AI-built app breaches of 2026 (Moltbook, Wiz)</a></li>
+    <li><a href="https://dev.to/snyk/how-clinejection-turned-an-ai-bot-into-a-supply-chain-attack-4hke" style="color:var(--accent)">Snyk · Clinejection y Nx</a></li>
+    <li><a href="https://www.darkreading.com/cyberattacks-data-breaches/shai-hulud-returns-targeting-ai-agents" style="color:var(--accent)">Dark Reading · Shai-Hulud Returns, Targeting AI Agents</a></li>
     <li><a href="https://kiro.dev/topics/frontier-engineering/" style="color:var(--accent)">Kiro · Frontier engineering (guía para profesionales)</a></li>
     <li><a href="https://www.aicodex.to/articles/claude-fde-learning-path" style="color:var(--accent)">aicodex · Claude FDE learning path</a></li>
     <li><a href="https://waydev.co/fr/the-ai-sdlc-what-frontier-engineering-teams-do-differently/" style="color:var(--accent)">Waydev · AI SDLC</a></li>
