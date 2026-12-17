@@ -298,16 +298,18 @@
 </section>
 
 <!-- 3 -->
-<section class="slide has-img" data-time="1">
+<section class="slide" data-time="1">
   <div class="kicker">3 · Por qué ahora</div>
   <h2>Los pilotos de IA no llegan a producción</h2>
-  <figure class="ph" data-name="pilotos" data-hint="Gráfico o captura del 'valle' entre piloto y producción"></figure>
-  <div class="cols c3">
-    <div class="card"><div class="num">1</div><h3>Demo</h3><p>Un modelo responde bien en una conversación controlada.</p></div>
-    <div class="card step"><div class="num">2</div><h3>Piloto</h3><p>Funciona con datos de ejemplo y un equipo entusiasta.</p></div>
-    <div class="card step"><div class="num">3</div><h3 class="warn">Valle</h3><p>Integración, permisos, aprobaciones, errores, costos y dueño. Nadie lo tiene asignado.</p></div>
+  <div class="split">
+    <div class="stack">
+      <div class="card row"><div class="num">1</div><div><h3>Demo</h3><p>Un modelo responde bien en una conversación controlada.</p></div></div>
+      <div class="card row step"><div class="num">2</div><div><h3>Piloto</h3><p>Funciona con datos de ejemplo y un equipo entusiasta.</p></div></div>
+      <div class="card row step"><div class="num warn">3</div><div><h3 class="warn">Valle</h3><p>Integración, permisos, aprobaciones, errores, costos y dueño. Nadie lo tiene asignado.</p></div></div>
+      <p class="muted small step" style="margin:4px 0 0">IDC describe el rol FDE como respuesta a esta brecha entre pilotos y resultados en producción.</p>
+    </div>
+    <figure class="ph big" data-name="pilotos" data-hint="Gráfico o captura del 'valle' entre piloto y producción"></figure>
   </div>
-  <p class="muted small step" style="margin-top:18px">IDC describe el rol FDE como respuesta a esta brecha entre pilotos y resultados en producción.</p>
   <div class="src">Fuente: IDC, "What Is Forward-Deployed Engineering?"</div>
   <aside class="notes">
     <p class="say">Esto explica por qué aparece el rol. Piensen en el camino de cualquier proyecto de IA. Primero, la demo: un modelo responde bien en una conversación controlada.</p>
@@ -353,13 +355,15 @@
 </section>
 
 <!-- 5 -->
-<section class="slide has-img mid" data-time="1">
+<section class="slide" data-time="1">
   <div class="kicker">3 · Por qué ahora</div>
   <h2>¿Qué es "la frontera"?</h2>
-  <figure class="ph" data-name="frontera" data-hint="Diagrama de la frontera modelo / organización"></figure>
-  <blockquote>La frontera entre lo que un modelo puede hacer y lo que una organización está dispuesta a dejarle hacer en producción.
-    <cite>Definición de Kestra, "What Is a Frontier Engineer" (parafraseada)</cite></blockquote>
-  <div class="cols c2 step" style="margin-top:34px; flex:none">
+  <div class="split top">
+    <blockquote class="q">La frontera entre lo que un modelo puede hacer y lo que una organización está dispuesta a dejarle hacer en producción.
+      <cite>Definición de Kestra, "What Is a Frontier Engineer" (parafraseada)</cite></blockquote>
+    <figure class="ph big" data-name="frontera" data-hint="Diagrama de la frontera modelo / organización"></figure>
+  </div>
+  <div class="cols c2 step tight" style="flex:none; margin-top:16px">
     <div class="card"><h3>Frontera técnica</h3><p>Qué puede hacer el modelo de forma fiable.</p></div>
     <div class="card"><h3>Frontera organizacional</h3><p>Qué riesgo, costo y responsabilidad se acepta.</p></div>
   </div>
