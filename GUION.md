@@ -3,11 +3,11 @@
 Generado desde `index.html` (notas del orador). Los pasos indican qué elemento de la diapositiva se revela al avanzar.
 
 ## 1. Frontier engineering
-*Charla · ~60 min* · 1 min (acumulado 1)
+*MeetUp México* · 1 min (acumulado 1)
 
-Buenas tardes y gracias por estar aquí. Hoy vamos a hablar de frontier engineering. Y sí, el título lleva signos de interrogación a propósito: es un término que apareció en 2026 en ofertas de empleo, anuncios de grandes consultoras y guías de herramientas, y cada quien lo usa a su manera.
+Hola a todos, bienvenidos al MeetUp México y gracias por estar aquí. Hoy vamos a hablar de frontier engineering. Y sí, el título lleva signos de interrogación a propósito: es un término que apareció en 2026 en ofertas de empleo, anuncios de grandes consultoras y guías de herramientas, y cada quien lo usa a su manera.
 
-Mi objetivo es que salgan de aquí pudiendo contestar tres preguntas: qué es, si es lo mismo que un Forward Deployed Engineer, y qué se hace distinto en la práctica.
+Mi objetivo es que salgan de aquí pudiendo contestar tres preguntas. ¿Qué es? ¿Es lo mismo que un Forward Deployed Engineer? ¿Y cómo se practica?
 
 > **Tip:** Empieza sin prisa. Pausa de dos segundos después del título y sonríe con el «¿Ingeniería de frontera?»: es una pregunta genuina. Antes de empezar: pantalla completa (F), cronómetro (T) y abre la vista del presentador (S).
 
@@ -223,7 +223,7 @@ No es una idea nueva. En décadas anteriores, IBM, Oracle y otros enviaban ingen
 
 ¿Qué hace un FDE? Cuatro pasos: entender el problema con quien lo vive, construir en los sistemas del cliente, llevarlo a producción y quedarse hasta que funcione.
 
-**[paso 1]** En la práctica, asiste a las reuniones diarias del equipo, escribe código en el repositorio del cliente y responde por que funcione, no solo por que esté entregado. Y devuelve lo aprendido al equipo de producto: ese último punto es lo que lo distingue de la consultoría.
+**[paso 1]** En la práctica, asiste a las reuniones diarias del equipo, escribe código en el repositorio del cliente y se hace responsable de que funcione, no solo de que esté entregado. Y devuelve lo aprendido al equipo de producto: ese último punto es lo que lo distingue de la consultoría.
 
 > **Tip:** Resume en una frase: embebido, técnico, de punta a punta y con responsabilidad por el resultado.
 
@@ -243,7 +243,7 @@ La diferencia con un ingeniero de producto está en cómo se mide. El de product
 ## 21. Hoy el rol se generaliza
 *4 · Forward Deployed Engineer* · 1 min (acumulado 28.5)
 
-Hoy el rol se generaliza. Microsoft describe FDEs que diseñan, despliegan y mejoran sistemas de IA con clientes empresariales. Según Scaler, AWS anunció una organización dedicada el 30 de junio de 2026 con una inversión de mil millones de dólares. Ojo: es un agregador, conviene verificar la cifra.
+Hoy el rol se generaliza. Microsoft describe ingenieros FDE que diseñan, despliegan y mejoran sistemas de IA con clientes empresariales. Según Scaler, AWS anunció una organización dedicada el 30 de junio de 2026 con una inversión de mil millones de dólares. Ojo: es un agregador, conviene verificar la cifra.
 
 **[paso 1]** En servicios de TI, TCS, Infosys, Cognizant y LTM han publicado metas de entre 1.000 y 9.000 ingenieros por empresa, a veces con otros nombres.
 
@@ -254,7 +254,7 @@ Hoy el rol se generaliza. Microsoft describe FDEs que diseñan, despliegan y mej
 ## 22. El rol se profesionaliza: ejemplo Anthropic
 *4 · Forward Deployed Engineer* · 1.5 min (acumulado 30)
 
-Un ejemplo de cómo se profesionaliza: Anthropic tiene una ruta de formación para FDEs, de 11 cursos y unas 9,5 horas. Cubre capacidades y límites de la IA, plataforma, agentes, MCP y, al final, metodología de entrega y adopción empresarial. Aclaración: es un resumen de terceros, la ruta oficial está tras el acceso de partners.
+Un ejemplo de cómo se profesionaliza: Anthropic tiene una ruta de formación para FDE, de 11 cursos y unas 9,5 horas. Cubre capacidades y límites de la IA, plataforma, agentes, MCP y, al final, metodología de entrega y adopción empresarial. Aclaración: es un resumen de terceros, la ruta oficial está tras el acceso de partners.
 
 **[paso 1]** La metodología de entrega me parece lo más interesante: fijar una línea base, acordar cómo se mide el éxito, elegir qué se entrega primero y planear cómo entran los primeros usuarios. Es el después del piloto.
 
@@ -274,7 +274,7 @@ Respuesta corta a la pregunta del título: se solapan, pero no son lo mismo.
 ## 24. Cuatro usos del término
 *5 · ¿Frontier engineering = FDE?* · 1.5 min (acumulado 32.5)
 
-Yo encuentro al menos cuatro usos del término. El primero, A: una etiqueta para FDE. Por ejemplo, Infosys habla de un equipo de unos 6.000 «frontier engineers» que son FDEs. Eso es organización y marketing, sin contenido técnico propio.
+Yo encuentro al menos cuatro usos del término. El primero, A: una etiqueta para FDE. Por ejemplo, Infosys habla de un equipo de unos 6.000 «frontier engineers» que son FDE. Eso es organización y marketing, sin contenido técnico propio.
 
 **[paso 1]** B: rediseño de procesos. Para Cognizant, ingeniería de software más rediseño del flujo de trabajo, antes de elegir tecnología.
 
@@ -322,7 +322,7 @@ Pasemos a la anatomía. Una definición operativa, basada en Kestra: un frontier
 ## 28. La prueba para cada paso
 *6 · Anatomía* · 1.5 min (acumulado 37.5)
 
-Esta es la diapositiva más importante de la charla. Para cada paso de un proceso, háganse una pregunta de tres partes: si este paso sale mal, ¿quién se entera, qué tan rápido, y cuánto cuesta deshacerlo?
+Esta es la diapositiva más importante de la charla. Para cada paso de un proceso, háganse una pregunta de tres partes: si este paso sale mal, ¿quién se entera, qué tan rápido y cuánto cuesta deshacerlo?
 
 **[paso 1]** Si es barato de notar y de deshacer, puede ser agéntico; por ejemplo, leer logs y proponer una causa. Si es caro en cualquiera de las dos, queda fijo o lleva aprobación; por ejemplo, reiniciar un servicio en producción.
 
@@ -331,7 +331,7 @@ Esta es la diapositiva más importante de la charla. Para cada paso de un proces
 ## 29. Respuesta a incidentes
 *6 · Anatomía · Ejemplo* · 1.5 min (acumulado 39)
 
-Veamos un ejemplo: respuesta a incidentes. Los tres primeros pasos los hace un agente: leer logs, correlacionar con despliegues, y proponer causa y runbook. Luego una persona aprueba. Y los dos últimos son deterministas: ejecutar el runbook, y verificar salud y registrar.
+Veamos un ejemplo: respuesta a incidentes. Los tres primeros pasos los hace un agente: leer logs, correlacionar con despliegues y proponer una causa y un runbook. Luego una persona aprueba. Y los dos últimos son deterministas: ejecutar el runbook, y verificar la salud del servicio y registrar lo ocurrido.
 
 **[paso 1]** ¿Por qué ahí? Si el agente se equivoca al investigar, una persona lee una propuesta mala y la rechaza: producción no cambió. En cambio, un reinicio que se dispara dos veces, o en el host equivocado, es un segundo incidente.
 
@@ -360,7 +360,7 @@ Herramientas con el menor privilegio. En el ejemplo, el agente tiene una herrami
 ## 32. Observabilidad: una ejecución, una página
 *6 · Anatomía* · 1 min (acumulado 42.5)
 
-Observabilidad: una ejecución, una página. Cada ejecución debería dejar un registro con el modelo y el proveedor, el prompt tal como se envió, cada llamada a herramienta con sus argumentos y resultado, los tokens y el costo, y por qué se detuvo el modelo.
+Observabilidad: una ejecución, una página. Cada ejecución debería dejar un registro con el modelo y el proveedor, el prompt tal como se envió, cada llamada a herramienta con sus argumentos y resultado, los tokens y el costo, además de por qué se detuvo el modelo.
 
 **[paso 1]** Y también quién aprobó y por qué, con la remediación enlazada a lo que ejecutó. Si alguien pregunta «qué podía alcanzar el agente y qué hizo», la respuesta debe estar en una sola vista.
 
@@ -378,7 +378,7 @@ La frontera no es fija. Si la aprobación se da sin cambios cientos de veces seg
 ## 34. Se entrega como el resto del código
 *6 · Anatomía* · 1 min (acumulado 44.5)
 
-Se entrega como el resto del código. La definición del flujo vive en el repositorio, alguien revisa los cambios, un pipeline promueve de desarrollo a producción con un diff, y queda una aprobación registrada.
+Se entrega como el resto del código. La definición del flujo vive en el repositorio, alguien revisa los cambios, un pipeline promueve de desarrollo a producción con un diff y queda una aprobación registrada.
 
 **[paso 1]** Se versionan los prompts, las herramientas y los runbooks permitidos. El antipatrón común: el prompt en un notebook, la API key en una variable de entorno, y una sola persona que puede cambiar cualquiera de los dos.
 
@@ -387,7 +387,7 @@ Se entrega como el resto del código. La definición del flujo vive en el reposi
 ## 35. Primero el proceso, luego la tecnología
 *6 · Anatomía* · 1 min (acumulado 45.5)
 
-Un matiz de orden: primero el proceso, luego la tecnología. Es el enfoque de Cognizant: analizar el flujo actual, diseñar la nueva versión, construir los agentes, la automatización y las integraciones, y monitorear, gobernar y ajustar.
+Un matiz de orden: primero el proceso, luego la tecnología. Es el enfoque de Cognizant: analizar el flujo actual, diseñar la nueva versión, construir los agentes, la automatización y las integraciones, y por último monitorear, gobernar y ajustar.
 
 **[paso 1]** Su ejemplo: en atención al cliente, las solicitudes rutinarias las resuelve un agente y las personas se dedican a los casos que requieren juicio. Este es el uso B del término.
 
@@ -435,7 +435,7 @@ Qué cambia en cada etapa del ciclo, otra vez síntesis mía. En requisitos pasa
 
 La misma prueba, aplicada al código. Delegable: refactors con buena cobertura, migraciones mecánicas, pruebas y documentación. Con control: cambios de autenticación y permisos, migraciones de datos y despliegue a producción.
 
-**[paso 1]** El criterio es el mismo: ¿quién se entera, qué tan rápido, y cuánto cuesta deshacerlo?
+**[paso 1]** El criterio es el mismo: ¿quién se entera, qué tan rápido y cuánto cuesta deshacerlo?
 
 > **Pregunta:** ¿Qué agregarían ustedes en cada columna?
 
@@ -496,7 +496,7 @@ Cinco prácticas para el lunes. Primera: mapea un proceso real y marca cada paso
 > **Tip:** Cada punto ya apareció antes, es un repaso. Si el tiempo aprieta, pasa directo al ejercicio.
 
 ## 44. Mapeemos un proceso
-*Ejercicio · 5 minutos* · 4 min (acumulado 59)
+*Ejercicio · 4 minutos* · 4 min (acumulado 59)
 
 Ejercicio de unos cuatro minutos. El proceso: aprobar un reembolso de cliente. Pasos típicos: recibir la solicitud, verificar la compra, evaluar la política, decidir, pagar y notificar. Primero, listen los pasos.
 
