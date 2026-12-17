@@ -112,3 +112,7 @@ aside.notes { display: none; }
 .ph.square { position: static; width: 160px; height: 160px; margin-top: 32px; }
 .slide.has-img h2 { max-width: 880px; }
 body.hide-ph .ph.empty { display: none; }
+
+/* Modo incrustado (vista del presentador) */
+body.embed #hud, body.embed #counter, body.embed #timer, body.embed #notes, body.embed #overview { display: none !important; }
+#notes { font-size: 20px; }

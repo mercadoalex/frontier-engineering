@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vista del presentador · Frontier engineering</title>
+<link rel="stylesheet" href="notes.css">
+<link rel="stylesheet" href="presenter.css">
+</head>
+<body>
+<header>
+  <div id="pos">Diapositiva – / –</div>
+  <div id="ttl">Esperando la presentación…</div>
+  <div class="spacer"></div>
+  <div id="clock" title="Tiempo real / planeado hasta esta diapositiva">
+    <span id="real">00:00</span>
+    <span class="sep">/</span>
+    <span id="plan">planeado 0:00</span>
+    <span id="delta"></span>
+  </div>
+  <button id="startpause" title="Iniciar o pausar el cronómetro">Iniciar</button>
+  <button id="reset" title="Reiniciar cronómetro">Reiniciar</button>
+  <button id="fminus" title="Texto más pequeño">A-</button>
+  <button id="fplus" title="Texto más grande">A+</button>
+</header>
+<main>
+  <section id="left">
+    <div class="label">Ahora</div>
+    <div class="frame cur"><iframe id="fcur" src="index.html?embed=1" title="Diapositiva actual"></iframe></div>
+    <div class="nav">
+      <button id="prev">Anterior</button>
+      <button id="next">Siguiente</button>
+    </div>
+    <div class="label">Siguiente</div>
+    <div class="frame nxt"><iframe id="fnext" src="index.html?embed=1" title="Siguiente diapositiva"></iframe></div>
+    <div id="nexttitle" class="muted"></div>
+  </section>
+  <section id="right">
+    <div id="stepinfo"></div>
+    <div id="script" class="nb"></div>
+  </section>
+</main>
+<div id="nolink" hidden>
+  La presentación principal no responde. Ábrela con el botón o pulsa <b>S</b> desde ella.
+  <button id="openmain">Abrir presentación</button>
+</div>
+<script src="presenter.js"></script>
+</body>
+</html>
