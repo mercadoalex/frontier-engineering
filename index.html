@@ -12,7 +12,7 @@
 
 <!-- 1 -->
 <section class="slide center" data-time="1">
-  <div class="kicker">Charla · ~40 min</div>
+  <div class="kicker">Charla · ~45 min</div>
   <h1>Frontier engineering</h1>
   <p class="big accent">¿Ingeniería de frontera?</p>
   <p class="muted small" style="margin-top:40px">Qué es, si es lo mismo que un Forward Deployed Engineer, y cómo se practica</p>
@@ -204,6 +204,23 @@
   </aside>
 </section>
 
+<!-- 10b -->
+<section class="slide" data-time="1.5">
+  <div class="kicker">2 · Forward Deployed Engineer</div>
+  <h2>El rol se profesionaliza: ejemplo Anthropic</h2>
+  <div class="cols c2">
+    <div class="card"><h3>Ruta de formación FDE</h3><p class="small">11 cursos, unas 9,5 horas: capacidades y límites de la IA, plataforma, agentes, MCP, y al final <b>metodología de entrega</b> y <b>adopción empresarial</b>.</p></div>
+    <div class="card step"><h3>Metodología de entrega</h3><p class="small">Fijar una línea base, acordar cómo se mide el éxito, elegir qué se entrega primero y planear cómo entran los primeros usuarios.</p></div>
+  </div>
+  <p class="step small" style="margin-top:14px">Hay una insignia <span class="accent">"Claude Frontier Deployed Engineer"</span> tras una residencia de 12 semanas liderando un despliegue real. Aquí <i>frontier</i> y <i>FDE</i> aparecen en el mismo nombre.</p>
+  <div class="src">Fuente: aicodex.to, "Claude FDE learning path" (resumen de terceros; la página oficial requiere acceso de partner)</div>
+  <aside class="notes">
+    <p>Evidencia de que el FDE se está formalizando como carrera con currículo propio. Destacar la parte no técnica: línea base, métricas de éxito, adopción. Es el "después del piloto".</p>
+    <p>También muestra por qué el término se confunde: un mismo programa mezcla "frontier" y "FDE". El artículo es de terceros y la ruta oficial está tras inicio de sesión de partners; conviene decirlo.</p>
+    <p>Dato útil: recomiendan evals como prueba de que un sistema funciona ante la revisión del cliente.</p>
+  </aside>
+</section>
+
 <!-- 11 -->
 <section class="slide center" data-time="1">
   <div class="kicker">3 · ¿Frontier engineering = FDE?</div>
@@ -224,9 +241,9 @@
     <div class="card"><h3>A · Etiqueta para FDE</h3><p class="small">Infosys habla de un equipo de unos 6.000 "frontier engineers" (FDEs).</p></div>
     <div class="card step"><h3>B · Rediseño de procesos</h3><p class="small">Cognizant: ingeniería de software más rediseño del flujo de trabajo, antes de elegir tecnología.</p></div>
     <div class="card step"><h3>C · Orquestación humano-agente</h3><p class="small">Kestra: decidir qué hace un agente, qué es determinista y qué decide una persona.</p></div>
-    <div class="card step"><h3>D · Práctica de equipos de software</h3><p class="small">Reconstruir el ciclo de desarrollo para que los agentes trabajen dentro de él.</p></div>
+    <div class="card step"><h3>D · Práctica de desarrollo con agentes</h3><p class="small">Kiro: ya no construyes el software directamente, construyes el sistema de agentes que lo construye. Waydev lo ve a escala de equipo.</p></div>
   </div>
-  <div class="src">Fuentes: LinkedIn (Infosys); Cognizant glossary; Kestra; Waydev</div>
+  <div class="src">Fuentes: LinkedIn (Infosys); Cognizant; Kestra; Kiro; Waydev</div>
   <aside class="notes">
     <p>Esta es la diapositiva clave de aclaración. A es marketing/organización; B, C y D son contenido técnico distinto.</p>
     <p>Advertir: no hay una definición estándar. En esta charla usaremos C y D como núcleo, y B como complemento.</p>
@@ -453,6 +470,27 @@
   </aside>
 </section>
 
+<!-- 24b -->
+<section class="slide" data-time="1.5">
+  <div class="kicker">5 · En el desarrollo de software</div>
+  <h2>Kiro: construyes el sistema que construye el software</h2>
+  <div class="cols c2">
+    <div class="card"><h3 class="bad">No es</h3><p class="small">Vibe coding: pegar prompts en un chat y esperar lo mejor.</p></div>
+    <div class="card hl step"><h3 class="accent">Es</h3><p class="small">Una práctica metódica: archivos de dirección (steering), código preparado para agentes, tareas bien descompuestas, pruebas y herramientas pensadas para agentes.</p></div>
+  </div>
+  <ul class="step small" style="margin-top:12px">
+    <li>Las primeras semanas se sienten más lentas; después, mucho más rápidas.</li>
+    <li>La habilidad que se sigue entrenando es administrar tu atención: qué requiere tu juicio y qué no.</li>
+    <li>Sigue abierto cómo revisar mejor lo que producen los agentes.</li>
+  </ul>
+  <div class="src">Fuente: Kiro, "Frontier engineering" (guía para profesionales). Ojo: Kiro es el producto con el que se hizo esta charla.</div>
+  <aside class="notes">
+    <p>Transparencia: Kiro es una herramienta con interés en este tema y yo la usé para preparar esta presentación. La fuente es válida como definición de práctica, no como evidencia independiente de resultados.</p>
+    <p>Conecta con la frontera: aquí la frontera está entre tu atención y la autonomía del agente. Decidir qué delegar, cómo acotarlo y cuándo intervenir es el mismo criterio de las diapositivas anteriores.</p>
+    <p>"Las ganancias dramáticas" es una afirmación de la fuente, sin datos en la página; presentarla como tal.</p>
+  </aside>
+</section>
+
 <!-- 25 -->
 <section class="slide" data-time="1.5">
   <div class="kicker">5 · En el desarrollo de software</div>
@@ -589,7 +627,7 @@
 <section class="slide" data-time="0">
   <div class="kicker">Referencias</div>
   <h2>Fuentes</h2>
-  <ul class="small" style="font-size:19px">
+  <ul class="small" style="font-size:17px; columns:2; column-gap:40px">
     <li><a href="https://kestra.io/blogs/what-is-a-frontier-engineer" style="color:var(--accent)">Kestra · What Is a Frontier Engineer</a></li>
     <li><a href="https://www.cognizant.com/us/en/glossary/frontier-certified-engineer" style="color:var(--accent)">Cognizant · Frontier certified engineer</a></li>
     <li><a href="https://blog.palantir.com/dev-versus-delta-demystifying-engineering-roles-at-palantir-ad44c2a6e87" style="color:var(--accent)">Palantir · Dev versus Delta</a></li>
@@ -597,6 +635,8 @@
     <li><a href="https://joinplank.com/forward-deployed-engineer" style="color:var(--accent)">Plank · FDE: Definition and Origin</a></li>
     <li><a href="https://www.scaler.com/topics/indian-it-fde-race/" style="color:var(--accent)">Scaler · TCS, Cognizant, Infosys y el rebrand a "Frontier Engineers"</a></li>
     <li><a href="https://www.scaler.com/topics/aws-forward-deployed-engineer/" style="color:var(--accent)">Scaler · AWS Forward Deployed Engineer</a></li>
+    <li><a href="https://kiro.dev/topics/frontier-engineering/" style="color:var(--accent)">Kiro · Frontier engineering (guía para profesionales)</a></li>
+    <li><a href="https://www.aicodex.to/articles/claude-fde-learning-path" style="color:var(--accent)">aicodex · Claude FDE learning path</a></li>
     <li><a href="https://waydev.co/fr/the-ai-sdlc-what-frontier-engineering-teams-do-differently/" style="color:var(--accent)">Waydev · AI SDLC</a></li>
     <li><a href="https://azureauthority.substack.com/p/the-rise-of-the-forward-deployed-engineer-history-myths-and-why-it-s-back" style="color:var(--accent)">Azure Authority · The Rise of the FDE</a></li>
     <li><a href="https://xiaohu.ai/en/article/frontier-engineering/" style="color:var(--accent)">XiaoHu.AI · 10 Principles for Multi-Agent Software Development</a></li>

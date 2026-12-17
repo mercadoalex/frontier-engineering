@@ -1,6 +1,6 @@
 # Frontier engineering. ¿Ingeniería de frontera?
 
-Presentación web (HTML, CSS y JS sin dependencias ni build). Unos 40 minutos, 34 diapositivas con notas del orador.
+Presentación web (HTML, CSS y JS sin dependencias ni build). Unos 45 minutos, 36 diapositivas con notas del orador.
 
 ## Uso
 Abrir `index.html` o servir la carpeta (`python3 -m http.server`).
