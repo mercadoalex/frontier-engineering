@@ -57,6 +57,31 @@
     }
   }
 
+  // Imágenes: busca images/<nombre>.(jpg|png|webp|svg|jpeg); si no existe, muestra un recuadro vacío.
+  function initImages() {
+    const exts = ['jpg', 'png', 'webp', 'svg', 'jpeg'];
+    document.querySelectorAll('figure.ph').forEach((fig) => {
+      const name = fig.dataset.name;
+      const hint = fig.dataset.hint || '';
+      const show = (src) => { fig.classList.remove('empty'); fig.innerHTML = `<img src="${src}" alt="${hint}">`; };
+      const empty = () => {
+        fig.classList.add('empty');
+        fig.innerHTML = `<figcaption><b>images/${name}.jpg</b>${hint}</figcaption>`;
+      };
+      empty();
+      let i = 0;
+      const tryNext = () => {
+        if (i >= exts.length) return;
+        const src = `images/${name}.${exts[i++]}`;
+        const im = new Image();
+        im.onload = () => show(src);
+        im.onerror = tryNext;
+        im.src = src;
+      };
+      tryNext();
+    });
+  }
+
   function buildOverview() {
     overview.innerHTML = '';
     slides.forEach((s, i) => {
@@ -75,6 +100,7 @@
       case 'ArrowLeft': case 'ArrowUp': case 'PageUp': case 'Backspace': e.preventDefault(); prev(); break;
       case 'Home': go(0); break;
       case 'End': go(slides.length - 1); break;
+      case 'p': case 'P': document.body.classList.toggle('hide-ph'); break;
       case 'n': case 'N': notesEl.classList.toggle('on'); break;
       case 't': case 'T': toggleTimer(); break;
       case 'o': case 'O': case 'Escape': overview.classList.toggle('on', e.key !== 'Escape' && !overview.classList.contains('on')); break;
@@ -102,6 +128,7 @@
     if (!isNaN(n) && n - 1 !== cur) go(n - 1, true);
   });
 
+  initImages();
   buildOverview();
   fit();
   const start = parseInt(location.hash.slice(1), 10);

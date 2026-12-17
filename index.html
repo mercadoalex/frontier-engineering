@@ -11,10 +11,11 @@
 <div id="viewport"><div id="stage">
 
 <!-- 1 -->
-<section class="slide center" data-time="1">
+<section class="slide center has-hero" data-time="1">
   <div class="kicker">Charla · ~55 min</div>
   <h1>Frontier engineering</h1>
   <p class="big accent">¿Ingeniería de frontera?</p>
+  <figure class="ph wide" data-name="portada" data-hint="Imagen de portada"></figure>
   <p class="muted small" style="margin-top:40px">Qué es, si es lo mismo que un Forward Deployed Engineer, y cómo se practica</p>
   <aside class="notes">
     <p>Abrir con la pregunta del título: el signo de interrogación es intencional. El término apareció en ofertas de empleo y anuncios corporativos en 2026 y se usa con varios sentidos distintos. Hoy vamos a ordenarlo.</p>
@@ -71,9 +72,10 @@
 </section>
 
 <!-- E1 -->
-<section class="slide" data-time="1.5">
+<section class="slide has-img" data-time="1.5">
   <div class="kicker">1 · De dónde venimos</div>
   <h2>Cómo evolucionó el desarrollo backend y frontend</h2>
+  <figure class="ph" data-name="evolucion" data-hint="Línea de tiempo de arquitecturas"></figure>
   <div class="cols c4">
     <div class="card"><h3>Monolito</h3><p class="small">Páginas generadas en el servidor, una sola aplicación, un solo despliegue.</p></div>
     <div class="card step"><h3>Web como app</h3><p class="small">El navegador ejecuta la interfaz (SPA) y habla con una API. Frontend y backend se separan.</p></div>
@@ -142,9 +144,10 @@
 </section>
 
 <!-- P1 -->
-<section class="slide" data-time="2">
+<section class="slide has-img" data-time="2">
   <div class="kicker">2 · Caso 1 · Permisos de más</div>
   <h2>Replit y SaaStr (julio de 2025)</h2>
+  <figure class="ph" data-name="replit" data-hint="Captura del tuit de Lemkin o logo de Replit"></figure>
   <div class="cols c2">
     <ul class="small">
       <li>El fundador de SaaStr, Jason Lemkin, probaba el agente de Replit para construir una app.</li>
@@ -162,9 +165,10 @@
 </section>
 
 <!-- P2 -->
-<section class="slide" data-time="2">
+<section class="slide has-img" data-time="2">
   <div class="kicker">2 · Caso 2 · El backend confía en el cliente</div>
   <h2>Moltbook (31 de enero de 2026)</h2>
+  <figure class="ph" data-name="moltbook" data-hint="Captura del reporte de Wiz o logo de Moltbook"></figure>
   <div class="cols c2">
     <ul class="small">
       <li>Red social para agentes de IA, creada con IA según su fundador.</li>
@@ -184,9 +188,10 @@
 </section>
 
 <!-- P3 -->
-<section class="slide" data-time="2">
+<section class="slide has-img" data-time="2">
   <div class="kicker">2 · Caso 3 · Entrada no confiable</div>
   <h2>Clinejection (febrero de 2026)</h2>
+  <figure class="ph" data-name="clinejection" data-hint="Diagrama de la cadena de ataque"></figure>
   <div class="flow" style="font-size:18px">
     <div class="node"><b>1</b>Título de un issue con instrucciones ocultas</div><div class="arrow">→</div>
     <div class="node agent"><b>Agente</b>Triage con Bash: ejecuta <code>npm install</code></div><div class="arrow">→</div>
@@ -260,9 +265,10 @@
 </section>
 
 <!-- 3 -->
-<section class="slide" data-time="1">
+<section class="slide has-img" data-time="1">
   <div class="kicker">3 · Por qué ahora</div>
   <h2>Los pilotos de IA no llegan a producción</h2>
+  <figure class="ph" data-name="pilotos" data-hint="Gráfico o captura del 'valle' entre piloto y producción"></figure>
   <div class="cols c3">
     <div class="card"><div class="num">1</div><h3>Demo</h3><p>Un modelo responde bien en una conversación controlada.</p></div>
     <div class="card step"><div class="num">2</div><h3>Piloto</h3><p>Funciona con datos de ejemplo y un equipo entusiasta.</p></div>
@@ -307,9 +313,10 @@
 </section>
 
 <!-- 5 -->
-<section class="slide mid" data-time="1">
+<section class="slide has-img mid" data-time="1">
   <div class="kicker">3 · Por qué ahora</div>
   <h2>¿Qué es "la frontera"?</h2>
+  <figure class="ph" data-name="frontera" data-hint="Diagrama de la frontera modelo / organización"></figure>
   <blockquote>La frontera entre lo que un modelo puede hacer y lo que una organización está dispuesta a dejarle hacer en producción.
     <cite>Definición de Kestra, "What Is a Frontier Engineer" (parafraseada)</cite></blockquote>
   <div class="cols c2 step" style="margin-top:34px; flex:none">
@@ -323,9 +330,10 @@
 </section>
 
 <!-- 6 -->
-<section class="slide" data-time="1.5">
+<section class="slide has-img" data-time="1.5">
   <div class="kicker">4 · Forward Deployed Engineer</div>
   <h2>Origen: Palantir, Devs y Deltas</h2>
+  <figure class="ph" data-name="palantir" data-hint="Logo o imagen de Palantir"></figure>
   <div class="cols c2">
     <div class="card">
       <h3>Dev</h3>
@@ -364,9 +372,10 @@
 </section>
 
 <!-- 8 -->
-<section class="slide" data-time="1">
+<section class="slide has-img" data-time="1">
   <div class="kicker">4 · Forward Deployed Engineer</div>
   <h2>Qué hace un FDE</h2>
+  <figure class="ph" data-name="fde" data-hint="Ingeniero trabajando con un cliente"></figure>
   <div class="flow">
     <div class="node"><b>1</b>Entender el problema con quien lo vive</div><div class="arrow">→</div>
     <div class="node"><b>2</b>Construir en los sistemas del cliente</div><div class="arrow">→</div>
@@ -530,9 +539,10 @@
 </section>
 
 <!-- 17 -->
-<section class="slide" data-time="1.5">
+<section class="slide has-img" data-time="1.5">
   <div class="kicker">6 · Anatomía · Ejemplo</div>
   <h2>Respuesta a incidentes</h2>
+  <figure class="ph" data-name="incidentes" data-hint="Captura de un dashboard de observabilidad"></figure>
   <div class="flow">
     <div class="node agent"><b>Agente</b>Leer logs</div><div class="arrow">→</div>
     <div class="node agent"><b>Agente</b>Correlacionar con despliegues</div><div class="arrow">→</div>
@@ -685,9 +695,10 @@
 </section>
 
 <!-- 24b -->
-<section class="slide" data-time="1.5">
+<section class="slide has-img" data-time="1.5">
   <div class="kicker">7 · En el desarrollo de software</div>
   <h2>Kiro: construyes el sistema que construye el software</h2>
+  <figure class="ph" data-name="kiro" data-hint="Captura de Kiro o de archivos steering"></figure>
   <div class="cols c2">
     <div class="card"><h3 class="bad">No es</h3><p class="small">Vibe coding: pegar prompts en un chat y esperar lo mejor.</p></div>
     <div class="card hl step"><h3 class="accent">Es</h3><p class="small">Una práctica metódica: archivos de dirección (steering), código preparado para agentes, tareas bien descompuestas, pruebas y herramientas pensadas para agentes.</p></div>
@@ -805,9 +816,10 @@
 </section>
 
 <!-- 31 -->
-<section class="slide" data-time="4">
+<section class="slide has-img" data-time="4">
   <div class="kicker">Ejercicio · 5 minutos</div>
   <h2>Mapeemos un proceso</h2>
+  <figure class="ph" data-name="ejercicio" data-hint="Foto de un pizarrón o diagrama de proceso"></figure>
   <p class="big">Proceso: <span class="accent">aprobar un reembolso de cliente</span>.</p>
   <ol class="small">
     <li>Listen los pasos (recibir solicitud, verificar compra, evaluar política, decidir, pagar, notificar).</li>
@@ -869,6 +881,15 @@
   <aside class="notes">
     <p>Reservar unos 4 minutos. Preguntas semilla si nadie arranca: ¿qué paso de su flujo actual nunca delegarían a un agente? ¿Quién es hoy el dueño de las líneas entre equipos?</p>
   </aside>
+</section>
+
+<!-- Gracias -->
+<section class="slide center" data-time="0">
+  <h1>Gracias</h1>
+  <p class="big accent" style="margin-top:8px">mercadoalex[at]gmail.com</p>
+  <p class="muted" style="margin-top:6px">github.com/mercadoalex · kmmx.mx</p>
+  <figure class="ph square" data-name="qr" data-hint="Código QR de contacto o LinkedIn"></figure>
+  <aside class="notes"><p>Cierre. Dejar esta lámina visible durante las preguntas finales. Para el correo se escribe [at] a propósito; cámbialo en index.html si prefieres el formato normal.</p></aside>
 </section>
 
 </div></div>
