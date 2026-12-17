@@ -83,23 +83,40 @@ def save(name, content):
     print('ok', name)
 
 
-# 1 · portada: la frontera entre el modelo y la organización
+# 1 · portada: lo que el modelo puede hacer llega a la frontera; solo una parte la cruza
 def portada():
-    b = ''
-    pts_l = [(140, 180), (260, 300), (150, 420), (300, 520), (420, 220), (440, 400), (230, 600), (520, 560), (560, 300), (80, 520)]
-    for i, (x, y) in enumerate(pts_l):
-        for (x2, y2) in pts_l[i + 1:i + 3]:
-            b += f'<line x1="{x}" y1="{y}" x2="{x2}" y2="{y2}" stroke="{BLUE}" stroke-width="3" opacity=".35"/>'
-    for x, y in pts_l:
-        b += f'<circle cx="{x}" cy="{y}" r="16" fill="{BLUE}" filter="url(#glow)"/>'
-    for i in range(3):
-        for j in range(4):
-            x, y = 780 + i * 140, 190 + j * 120
-            b += f'<rect x="{x}" y="{y}" width="92" height="76" rx="14" fill="{CARD}" stroke="{GREEN}" stroke-width="5" opacity=".9"/>'
-    b += f'<path d="M640 70 C 600 200 690 260 640 360 S 600 520 640 650" fill="none" stroke="{AMBER}" stroke-width="10" stroke-dasharray="26 18" filter="url(#glow)"/>'
-    for y, x in [(300, 700), (450, 735)]:
-        b += f'<path d="M560 {y} H{x}" stroke="{AMBER}" stroke-width="7" marker-end="url(#arr)"/>'
-    b += txt(330, 680, 'MODELO', 50, BLUE) + txt(960, 680, 'ORGANIZACIÓN', 50, GREEN) + txt(640, 70, 'FRONTERA', 40, AMBER)
+    rows = [150, 255, 360, 465, 570]
+    cross = {150: False, 255: True, 360: True, 465: False, 570: True}   # True = cruza la frontera
+    b = f'''<defs>
+  <radialGradient id="gl" cx="0" cy="50%" r="75%"><stop offset="0" stop-color="{BLUE}" stop-opacity=".38"/><stop offset="1" stop-color="{BLUE}" stop-opacity="0"/></radialGradient>
+  <radialGradient id="gr" cx="100%" cy="50%" r="70%"><stop offset="0" stop-color="{GREEN}" stop-opacity=".22"/><stop offset="1" stop-color="{GREEN}" stop-opacity="0"/></radialGradient>
+  <linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{AMBER}" stop-opacity="0"/><stop offset=".12" stop-color="{AMBER}"/><stop offset=".88" stop-color="{AMBER}"/><stop offset="1" stop-color="{AMBER}" stop-opacity="0"/></linearGradient>
+  <linearGradient id="ba" gradientUnits="userSpaceOnUse" x1="180" y1="0" x2="592" y2="0"><stop offset="0" stop-color="{BLUE}" stop-opacity=".25"/><stop offset="1" stop-color="{BLUE}"/></linearGradient>
+  <linearGradient id="ok" gradientUnits="userSpaceOnUse" x1="180" y1="0" x2="770" y2="0"><stop offset="0" stop-color="{BLUE}"/><stop offset=".75" stop-color="{BLUE}"/><stop offset="1" stop-color="{GREEN}"/></linearGradient>
+</defs>
+<rect x="0" y="0" width="640" height="720" fill="url(#gl)"/>
+<rect x="640" y="0" width="640" height="720" fill="url(#gr)"/>'''
+    for y in rows:
+        c = cross[y]
+        # origen: nodo del modelo
+        b += f'<circle cx="150" cy="{y}" r="20" fill="{BLUE}" filter="url(#glow)"/><circle cx="150" cy="{y}" r="8" fill="{BG}"/>'
+        if c:
+            b += f'<path d="M180 {y}H770" stroke="url(#ok)" stroke-width="10" stroke-linecap="round"/>'
+            b += f'<path d="M760 {y - 16}L792 {y}L760 {y + 16}" fill="none" stroke="{GREEN}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>'
+        else:
+            b += f'<path d="M180 {y}H592" stroke="url(#ba)" stroke-width="10" stroke-linecap="round"/>'
+            b += f'<path d="M600 {y - 22}V{y + 22}" stroke="{RED}" stroke-width="10" stroke-linecap="round"/>'
+        # celdas de la organización
+        for k, x in enumerate([820, 960, 1100]):
+            if c and k == 0:
+                b += f'<rect x="{x}" y="{y - 38}" width="110" height="76" rx="16" fill="{GREEN}" opacity=".22"/><rect x="{x}" y="{y - 38}" width="110" height="76" rx="16" fill="none" stroke="{GREEN}" stroke-width="7"/>'
+                b += f'<path d="M{x + 36} {y + 2}L{x + 52} {y + 18}L{x + 78} {y - 14}" fill="none" stroke="{GREEN}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>'
+            else:
+                b += f'<rect x="{x}" y="{y - 38}" width="110" height="76" rx="16" fill="{CARD}" stroke="{LINE}" stroke-width="5" opacity=".9"/>'
+    # la frontera
+    b += f'<rect x="632" y="60" width="16" height="610" rx="8" fill="url(#fl)" filter="url(#glow)"/>'
+    b += txt(640, 52, 'FRONTERA', 46, AMBER)
+    b += txt(330, 680, 'MODELO', 54, BLUE) + txt(960, 680, 'ORGANIZACIÓN', 54, GREEN)
     save('portada', svg(b))
 
 
