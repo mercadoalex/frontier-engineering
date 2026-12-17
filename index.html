@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frontier engineering · ¿Ingeniería de frontera?</title>
+<meta name="description" content="Charla: qué es frontier engineering, en qué se diferencia de un Forward Deployed Engineer (FDE) y cómo se practica.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<!-- 1 -->
+<section class="slide center" data-time="1">
+  <div class="kicker">Charla · ~40 min</div>
+  <h1>Frontier engineering</h1>
+  <p class="big accent">¿Ingeniería de frontera?</p>
+  <p class="muted small" style="margin-top:40px">Qué es, si es lo mismo que un Forward Deployed Engineer, y cómo se practica</p>
+  <aside class="notes">
+    <p>Abrir con la pregunta del título: el signo de interrogación es intencional. El término apareció en ofertas de empleo y anuncios corporativos en 2026 y se usa con varios sentidos distintos. Hoy vamos a ordenarlo.</p>
+    <p>Atajos: flechas para avanzar, N notas, T cronómetro, O índice, F pantalla completa.</p>
+  </aside>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-time="1">
+  <div class="kicker">Qué vamos a ver</div>
+  <h2>Agenda</h2>
+  <div class="cols c2" style="align-items:start">
+    <ul>
+      <li><b class="accent">1.</b> Por qué aparece este rol ahora</li>
+      <li><b class="accent">2.</b> Forward Deployed Engineer: origen y práctica</li>
+      <li><b class="accent">3.</b> ¿Frontier engineering = FDE?</li>
+    </ul>
+    <ul>
+      <li><b class="accent">4.</b> Anatomía de la disciplina</li>
+      <li><b class="accent">5.</b> En el ciclo de desarrollo de software</li>
+      <li><b class="accent">6.</b> Riesgos, carrera y ejercicio</li>
+    </ul>
+  </div>
+  <div class="card step" style="margin-top:10px"><p class="muted" style="margin:0">Pregunta guía: <b class="fg" style="color:var(--fg)">¿dónde está la frontera entre lo que un modelo puede hacer y lo que una organización le deja hacer?</b></p></div>
+  <aside class="notes">
+    <p>Contar la estructura. Anticipar que la respuesta corta a "¿es lo mismo que FDE?" está en la parte 3, pero que necesitan la parte 2 para entenderla.</p>
+    <p>La pregunta guía es la definición de "frontera" que usaremos más adelante.</p>
+  </aside>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-time="1">
+  <div class="kicker">1 · Por qué ahora</div>
+  <h2>Los pilotos de IA no llegan a producción</h2>
+  <div class="cols c3">
+    <div class="card"><div class="num">1</div><h3>Demo</h3><p>Un modelo responde bien en una conversación controlada.</p></div>
+    <div class="card step"><div class="num">2</div><h3>Piloto</h3><p>Funciona con datos de ejemplo y un equipo entusiasta.</p></div>
+    <div class="card step"><div class="num">3</div><h3 class="warn">Valle</h3><p>Integración, permisos, aprobaciones, errores, costos y dueño. Nadie lo tiene asignado.</p></div>
+  </div>
+  <p class="muted small step" style="margin-top:18px">IDC describe el rol FDE como respuesta a esta brecha entre pilotos y resultados en producción.</p>
+  <div class="src">Fuente: IDC, "What Is Forward-Deployed Engineering?"</div>
+  <aside class="notes">
+    <p>Idea central: la parte difícil ya no es conseguir que un modelo conteste bien. Es hacerlo parte de un proceso real, con responsables.</p>
+    <p>Pregunta a la audiencia: ¿cuántos han visto un piloto de IA que no pasó a producción? ¿Por qué?</p>
+  </aside>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-time="1">
+  <div class="kicker">1 · Por qué ahora</div>
+  <h2>El cuello de botella se movió</h2>
+  <div class="cols c2">
+    <div class="card">
+      <h3>Antes</h3>
+      <ul class="small">
+        <li>Acceso a un modelo capaz</li>
+        <li>Escribir el código</li>
+        <li>Tener datos</li>
+      </ul>
+    </div>
+    <div class="card hl step">
+      <h3>Ahora</h3>
+      <ul class="small">
+        <li>Rediseñar el proceso alrededor del agente</li>
+        <li>Decidir qué se delega y qué no</li>
+        <li>Gobernar, observar y mantener</li>
+        <li>Que las personas lo adopten</li>
+      </ul>
+    </div>
+  </div>
+  <p class="step" style="margin-top:18px"><span class="accent">Las licencias son la parte barata.</span> <span class="muted">Lo caro es reconstruir el ciclo de trabajo para que un agente pueda hacer algo útil dentro de él.</span></p>
+  <div class="src">Idea tomada de: Waydev, "AI SDLC: How Frontier Engineering Teams Work"</div>
+  <aside class="notes">
+    <p>Esto conecta con la experiencia de muchos equipos: se compran licencias de asistentes de código y la entrega no se acelera como se esperaba, porque el resto del proceso (revisión, pruebas, despliegue, requisitos) sigue igual.</p>
+  </aside>
+</section>
+
+<!-- 5 -->
+<section class="slide mid" data-time="1">
+  <div class="kicker">1 · Por qué ahora</div>
+  <h2>¿Qué es "la frontera"?</h2>
+  <blockquote>La frontera entre lo que un modelo puede hacer y lo que una organización está dispuesta a dejarle hacer en producción.
+    <cite>Definición de Kestra, "What Is a Frontier Engineer" (parafraseada)</cite></blockquote>
+  <div class="cols c2 step" style="margin-top:34px; flex:none">
+    <div class="card"><h3>Frontera técnica</h3><p>Qué puede hacer el modelo de forma fiable.</p></div>
+    <div class="card"><h3>Frontera organizacional</h3><p>Qué riesgo, costo y responsabilidad se acepta.</p></div>
+  </div>
+  <aside class="notes">
+    <p>Esta es la definición más útil que encontré. Tiene dos lados, y el ingeniero de frontera trabaja justo en la línea. La línea se mueve: con modelos mejores avanza la frontera técnica, pero la organizacional solo avanza con evidencia (evals, trazas, historial).</p>
+    <p>Aclarar que "frontier" también se usa en "frontier models" (modelos de punta). Aquí no hablamos de eso: hablamos de ingeniería en la frontera de adopción.</p>
+  </aside>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-time="1.5">
+  <div class="kicker">2 · Forward Deployed Engineer</div>
+  <h2>Origen: Palantir, Devs y Deltas</h2>
+  <div class="cols c2">
+    <div class="card">
+      <h3>Dev</h3>
+      <p class="small">Ingeniero de software que construye el producto en la empresa.</p>
+    </div>
+    <div class="card hl">
+      <h3>Delta</h3>
+      <p class="small">Forward Deployed Software Engineer. Se integra con el cliente y configura la plataforma para resolver su problema.</p>
+    </div>
+  </div>
+  <ul class="step small" style="margin-top:12px">
+    <li>"Delta" viene de la época en que los equipos de desarrollo de negocio se nombraban con el alfabeto fonético OTAN.</li>
+    <li>Se atribuye la creación del rol a Shyam Sankar, hoy CTO de Palantir.</li>
+  </ul>
+  <div class="src">Fuentes: Palantir Blog, "Dev versus Delta"; Simpliaxis, "How Palantir Created the FDE"</div>
+  <aside class="notes">
+    <p>Dato del blog oficial de Palantir: Devs y Deltas son sus dos roles de ingeniería más grandes por número de personas.</p>
+    <p>Matiz: la atribución a Shyam Sankar viene de un artículo secundario; conviene decirlo como "se atribuye".</p>
+  </aside>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-time="1">
+  <div class="kicker">2 · Forward Deployed Engineer</div>
+  <h2>No es una idea nueva</h2>
+  <div class="cols c3">
+    <div class="card"><h3>Años 60-90</h3><p class="small">IBM, Oracle y otros enviaban ingenieros de campo a personalizar instalaciones en el sitio del cliente.</p></div>
+    <div class="card step"><h3>2000s</h3><p class="small">Palantir formaliza el modelo: ingenieros que resuelven un problema de negocio trabajando hacia atrás desde el resultado.</p></div>
+    <div class="card step hl"><h3>2020s</h3><p class="small">Laboratorios de IA, nubes y consultoras lo adoptan para cerrar la brecha entre piloto y producción.</p></div>
+  </div>
+  <div class="src">Fuentes: Azure Authority (Substack), "The Rise of the Forward Deployed Engineer"; IDC</div>
+  <aside class="notes">
+    <p>Mensaje: el patrón "ingeniero dentro del cliente" tiene décadas. Lo nuevo es el contexto: sistemas probabilísticos que necesitan ajuste con datos y procesos reales.</p>
+    <p>Las fechas por década son una simplificación mía para ubicar la historia; las fuentes hablan de "décadas" de ingeniería de campo.</p>
+  </aside>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-time="1">
+  <div class="kicker">2 · Forward Deployed Engineer</div>
+  <h2>Qué hace un FDE</h2>
+  <div class="flow">
+    <div class="node"><b>1</b>Entender el problema con quien lo vive</div><div class="arrow">→</div>
+    <div class="node"><b>2</b>Construir en los sistemas del cliente</div><div class="arrow">→</div>
+    <div class="node"><b>3</b>Llevar a producción</div><div class="arrow">→</div>
+    <div class="node"><b>4</b>Quedarse hasta que funcione</div>
+  </div>
+  <ul class="step">
+    <li>Asiste a las reuniones diarias del equipo y escribe código en el repositorio del cliente.</li>
+    <li>Responde por que funcione, no solo por que esté entregado.</li>
+    <li>Devuelve lo aprendido en campo al equipo de producto.</li>
+  </ul>
+  <div class="src">Fuentes: Netguru; dev.to (Paluch); Scaler (Microsoft FDE)</div>
+  <aside class="notes">
+    <p>Resumen común a casi todas las definiciones: embebido, técnico, de punta a punta, con responsabilidad por el resultado.</p>
+    <p>El bucle de retroalimentación hacia producto es lo que hace que el FDE no sea solo "consultoría".</p>
+  </aside>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-time="1">
+  <div class="kicker">2 · Forward Deployed Engineer</div>
+  <h2>La diferencia está en cómo se mide</h2>
+  <table>
+    <tr><th></th><th>Ingeniero de producto</th><th>FDE</th></tr>
+    <tr><td>Éxito</td><td>La funcionalidad cumple la especificación</td><td class="accent">El cliente obtiene el resultado, después de la entrega</td></tr>
+    <tr class="step"><td>Alcance</td><td>Una funcionalidad, para muchos clientes</td><td>Un problema, para un cliente</td></tr>
+    <tr class="step"><td>Ubicación</td><td>Con el equipo de producto</td><td>Con el equipo del cliente</td></tr>
+    <tr class="step"><td>"Terminado"</td><td>Se despliega</td><td>Se usa y mueve una métrica</td></tr>
+  </table>
+  <div class="src">Fuente: Plank, "Forward-Deployed Engineer (FDE): Definition and Origin"</div>
+  <aside class="notes">
+    <p>Esta tabla es mi síntesis, apoyada en la distinción que hace Plank: un ingeniero de producto entrega una funcionalidad y sigue; el FDE se mide por lo que ocurre después.</p>
+  </aside>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-time="1">
+  <div class="kicker">2 · Forward Deployed Engineer</div>
+  <h2>Hoy el rol se generaliza</h2>
+  <div class="cols c2">
+    <div class="card"><h3>Proveedores de nube y software</h3><p class="small">Microsoft describe FDEs que diseñan, despliegan y mejoran sistemas de IA con clientes empresariales. Según Scaler, AWS anunció una organización dedicada el 30 de junio de 2026 con una inversión de mil millones de dólares.</p></div>
+    <div class="card step"><h3>Servicios de TI</h3><p class="small">TCS, Infosys, Cognizant y LTM han publicado metas de entre 1.000 y 9.000 ingenieros por empresa, a veces con otros nombres.</p></div>
+  </div>
+  <p class="step muted small" style="margin-top:16px">Pregunta: si todos hacen FDE, ¿por qué algunos lo llaman <span class="accent">"frontier engineer"</span>?</p>
+  <div class="src">Fuentes: Scaler (AWS FDE; Microsoft FDE; "Indian IT FDE race"). Cifras de fuentes secundarias.</div>
+  <aside class="notes">
+    <p>Dejar claro que las cifras provienen de un agregador (Scaler) y que conviene verificarlas antes de citarlas como definitivas.</p>
+    <p>Gancho a la siguiente sección: el cambio de nombre no es trivial, y ahí está la parte interesante.</p>
+  </aside>
+</section>
+
+<!-- 11 -->
+<section class="slide center" data-time="1">
+  <div class="kicker">3 · ¿Frontier engineering = FDE?</div>
+  <h2>Respuesta corta</h2>
+  <p class="big">Se <span class="accent">solapan</span>, pero <span class="warn">no son lo mismo</span>.</p>
+  <p class="muted step" style="margin-top:24px">Y el mercado los mezcla: en algunas empresas "frontier engineer" es solo un nuevo nombre para FDE.</p>
+  <aside class="notes">
+    <p>Dar la respuesta primero, luego justificarla. Esto responde la pregunta pendiente del título.</p>
+    <p>Hay un uso puramente comercial (renombrar FDE) y usos con contenido propio. Los separamos en la siguiente diapositiva.</p>
+  </aside>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-time="1.5">
+  <div class="kicker">3 · ¿Frontier engineering = FDE?</div>
+  <h2>Cuatro usos del término</h2>
+  <div class="cols c2">
+    <div class="card"><h3>A · Etiqueta para FDE</h3><p class="small">Infosys habla de un equipo de unos 6.000 "frontier engineers" (FDEs).</p></div>
+    <div class="card step"><h3>B · Rediseño de procesos</h3><p class="small">Cognizant: ingeniería de software más rediseño del flujo de trabajo, antes de elegir tecnología.</p></div>
+    <div class="card step"><h3>C · Orquestación humano-agente</h3><p class="small">Kestra: decidir qué hace un agente, qué es determinista y qué decide una persona.</p></div>
+    <div class="card step"><h3>D · Práctica de equipos de software</h3><p class="small">Reconstruir el ciclo de desarrollo para que los agentes trabajen dentro de él.</p></div>
+  </div>
+  <div class="src">Fuentes: LinkedIn (Infosys); Cognizant glossary; Kestra; Waydev</div>
+  <aside class="notes">
+    <p>Esta es la diapositiva clave de aclaración. A es marketing/organización; B, C y D son contenido técnico distinto.</p>
+    <p>Advertir: no hay una definición estándar. En esta charla usaremos C y D como núcleo, y B como complemento.</p>
+  </aside>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-time="1.5">
+  <div class="kicker">3 · ¿Frontier engineering = FDE?</div>
+  <h2>FDE vs. frontier engineer</h2>
+  <table>
+    <tr><th></th><th>FDE</th><th>Frontier engineer</th></tr>
+    <tr><td>Punto de partida</td><td>Hacer funcionar una plataforma o modelo en el entorno del cliente</td><td class="accent">El flujo de trabajo, antes de elegir tecnología</td></tr>
+    <tr class="step"><td>Vínculo con proveedor</td><td>Suele estar atado a la tecnología de una empresa</td><td>Debería ser agnóstico de modelo y nube</td></tr>
+    <tr class="step"><td>Foco</td><td>Entrega y resultado en un cliente</td><td>Dónde actúa el agente, dónde decide la persona, cómo se gobierna</td></tr>
+    <tr class="step"><td>Qué tienen en común</td><td colspan="2">Trabajo práctico, de punta a punta, con responsabilidad por producción</td></tr>
+  </table>
+  <div class="src">Fuente principal: Cognizant, glosario "Frontier certified engineer" (visión de un proveedor; otras empresas pueden definirlo distinto)</div>
+  <aside class="notes">
+    <p>Cuidado: esta comparación es la de Cognizant, que tiene interés comercial en diferenciar su rol. Es útil como mapa, no como verdad universal.</p>
+    <p>Un FDE de Palantir también rediseña flujos; la diferencia real es de énfasis.</p>
+  </aside>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-time="1">
+  <div class="kicker">3 · ¿Frontier engineering = FDE?</div>
+  <h2>Mi lectura: el "cómo" y el "qué"</h2>
+  <div class="cols c2">
+    <div class="card"><h3>FDE = modalidad de trabajo</h3><p>Dónde y cómo trabajas: embebido con quien tiene el problema, responsable del resultado.</p></div>
+    <div class="card hl step"><h3>Frontier engineering = materia</h3><p>Sobre qué trabajas: la frontera entre agentes, código determinista y personas.</p></div>
+  </div>
+  <p class="step big" style="margin-top:22px">Se puede hacer frontier engineering <span class="accent">sin ser FDE</span>, y ser FDE sin tocar agentes.</p>
+  <aside class="notes">
+    <p>Esta es mi síntesis personal, no una definición oficial. Decirlo explícitamente.</p>
+    <p>Ejemplos: un equipo de plataforma interno que diseña flujos agente-humano hace frontier engineering sin estar embebido en un cliente. Un FDE clásico que integra un sistema de analítica no necesariamente trabaja con agentes.</p>
+  </aside>
+</section>
+
+<!-- 15 -->
+<section class="slide" data-time="1">
+  <div class="kicker">4 · Anatomía</div>
+  <h2>Definición operativa</h2>
+  <blockquote>Un frontier engineer diseña y opera sistemas donde los agentes hacen una parte del trabajo y las personas el resto.
+    <cite>Basado en Kestra. Parafraseado.</cite></blockquote>
+  <div class="cols c3 step" style="margin-top:30px; flex:none">
+    <div class="card"><h3 class="accent2">Delega</h3><p class="small">Qué pasos pueden ir a un agente.</p></div>
+    <div class="card"><h3 class="warn">Fija</h3><p class="small">Qué pasos deben ser deterministas.</p></div>
+    <div class="card"><h3>Conecta</h3><p class="small">Cómo se unen y qué pasa cuando el agente se equivoca.</p></div>
+  </div>
+  <aside class="notes">
+    <p>Tres verbos para recordar: delegar, fijar, conectar. Todo lo que sigue desarrolla alguno de ellos.</p>
+  </aside>
+</section>
+
+<!-- 16 -->
+<section class="slide" data-time="1.5">
+  <div class="kicker">4 · Anatomía</div>
+  <h2>La prueba para cada paso</h2>
+  <p class="big accent">Si este paso sale mal: ¿quién se entera, qué tan rápido y cuánto cuesta deshacerlo?</p>
+  <div class="cols c2 step" style="margin-top:28px">
+    <div class="card" style="border-color:var(--accent2)"><h3 class="accent2">Barato de notar y de deshacer</h3><p class="small">Puede ser agéntico. Ejemplo: leer logs y proponer una causa.</p></div>
+    <div class="card" style="border-color:var(--warn)"><h3 class="warn">Caro en cualquiera de los dos</h3><p class="small">Queda fijo o lleva aprobación. Ejemplo: reiniciar un servicio en producción.</p></div>
+  </div>
+  <div class="src">Fuente: Kestra, "What Is a Frontier Engineer"</div>
+  <aside class="notes">
+    <p>Si solo recuerdan una cosa de la charla, que sea esta pregunta de tres partes. Es una heurística práctica, aplicable a cualquier proceso.</p>
+    <p>Volver a esta diapositiva en el ejercicio final.</p>
+  </aside>
+</section>
+
+<!-- 17 -->
+<section class="slide" data-time="1.5">
+  <div class="kicker">4 · Anatomía · Ejemplo</div>
+  <h2>Respuesta a incidentes</h2>
+  <div class="flow">
+    <div class="node agent"><b>Agente</b>Leer logs</div><div class="arrow">→</div>
+    <div class="node agent"><b>Agente</b>Correlacionar con despliegues</div><div class="arrow">→</div>
+    <div class="node agent"><b>Agente</b>Proponer causa y runbook</div><div class="arrow">→</div>
+    <div class="node human"><b>Persona</b>Aprobar</div><div class="arrow">→</div>
+    <div class="node fixed"><b>Fijo</b>Ejecutar runbook</div><div class="arrow">→</div>
+    <div class="node fixed"><b>Fijo</b>Verificar salud y registrar</div>
+  </div>
+  <div class="legend"><span><span class="dot" style="background:var(--accent2)"></span>Agente</span><span><span class="dot" style="background:var(--accent)"></span>Persona</span><span><span class="dot" style="background:var(--warn)"></span>Determinista</span></div>
+  <ul class="step small" style="margin-top:20px">
+    <li>Si el agente se equivoca al investigar, una persona lee una propuesta mala y la rechaza. Producción no cambió.</li>
+    <li>Un reinicio que se dispara dos veces, o en el host equivocado, es un segundo incidente.</li>
+  </ul>
+  <div class="src">Ejemplo adaptado de Kestra</div>
+  <aside class="notes">
+    <p>Recorrer el flujo de izquierda a derecha. Los tres primeros pasos son investigación: el error es barato. A partir de ejecutar, el error es caro.</p>
+    <p>La aprobación humana es un paso real del sistema, no un "ojalá alguien revise".</p>
+  </aside>
+</section>
+
+<!-- 18 -->
+<section class="slide" data-time="1.5">
+  <div class="kicker">4 · Anatomía</div>
+  <h2>Contratos en la frontera</h2>
+  <div class="cols c2" style="align-items:start">
+    <div>
+      <p class="small">El texto libre no puede ser la entrada del paso siguiente. El agente devuelve una estructura validable:</p>
+<pre>{
+  "runbook_id": "restart-api-v2",
+  "confidence": "medium",
+  "evidence": ["deploy 14:02", "OOM en pod-7"]
+}</pre>
+    </div>
+    <ul class="step small">
+      <li><code>runbook_id</code> debe existir en la lista; si no, falla la validación.</li>
+      <li>Cada fallo tiene un destino definido: timeout, caída del proveedor, id desconocido.</li>
+      <li>Todos terminan en un único registro del incidente con la ejecución adjunta.</li>
+    </ul>
+  </div>
+  <div class="src">Fuente: Kestra</div>
+  <aside class="notes">
+    <p>Según Kestra, la mayoría de los incidentes con agentes en producción se reducen a una pieza que faltó en este traspaso.</p>
+    <p>Es el equivalente a un contrato de API entre servicios, pero con un emisor no determinista.</p>
+  </aside>
+</section>
+
+<!-- 19 -->
+<section class="slide" data-time="1">
+  <div class="kicker">4 · Anatomía</div>
+  <h2>Herramientas con el menor privilegio</h2>
+  <div class="cols c2">
+    <div class="card"><h3 class="accent">El agente tiene</h3><ul class="small"><li>Una herramienta para ver el historial de despliegues y logs</li><li>Acceso de solo lectura a observabilidad</li></ul></div>
+    <div class="card step"><h3 class="bad">El agente no tiene</h3><ul class="small"><li>Forma de reiniciar nada</li><li>Credenciales de nube; los secretos los resuelve la plataforma</li></ul></div>
+  </div>
+  <p class="step big" style="margin-top:20px">El prompt dice "no ejecutes". <span class="accent">La lista de herramientas lo impide.</span></p>
+  <div class="src">Fuente: Kestra</div>
+  <aside class="notes">
+    <p>Diferenciar instrucción de capacidad. Una instrucción en el prompt es una petición; la ausencia de la herramienta es una garantía.</p>
+    <p>Si el agente necesita algo nuevo, alguien escribe, revisa y versiona la operación, y se añade a la lista.</p>
+  </aside>
+</section>
+
+<!-- 20 -->
+<section class="slide" data-time="1">
+  <div class="kicker">4 · Anatomía</div>
+  <h2>Observabilidad: una ejecución, una página</h2>
+  <div class="cols c2">
+    <ul class="small">
+      <li>Modelo y proveedor usados</li>
+      <li>Prompt tal como se envió</li>
+      <li>Cada llamada a herramienta, con argumentos y resultado</li>
+      <li>Tokens y costo</li>
+      <li>Por qué se detuvo el modelo</li>
+    </ul>
+    <div class="card hl step"><h3>Quién aprobó y por qué</h3><p class="small">Y la remediación enlazada a lo que ejecutó.</p></div>
+  </div>
+  <div class="src">Fuente: Kestra</div>
+  <aside class="notes">
+    <p>Criterio: ante la pregunta "¿qué podía alcanzar el agente y qué hizo?", la respuesta debe estar en una sola vista.</p>
+  </aside>
+</section>
+
+<!-- 21 -->
+<section class="slide" data-time="1">
+  <div class="kicker">4 · Anatomía</div>
+  <h2>Mover la frontera con evidencia</h2>
+  <p class="big">Si la aprobación se da sin cambios cientos de veces seguidas, <span class="accent">la persona ya no agrega valor en ese paso.</span></p>
+  <div class="cols c2 step" style="margin-top:26px; flex:none">
+    <div class="card"><h3>Entonces</h3><p class="small">Se puede aflojar el control, con métricas que lo respalden.</p></div>
+    <div class="card"><h3>Y al revés</h3><p class="small">Si se corrigen muchas propuestas, el paso aún necesita a la persona o mejor evaluación.</p></div>
+  </div>
+  <div class="src">Idea de Kestra; la segunda columna es mía</div>
+  <aside class="notes">
+    <p>La frontera no es fija. El registro de ejecuciones es lo que permite moverla con criterio en vez de por intuición o presión.</p>
+    <p>Mencionar evals: sin un conjunto de casos de evaluación, no hay base para decidir.</p>
+  </aside>
+</section>
+
+<!-- 22 -->
+<section class="slide" data-time="1">
+  <div class="kicker">4 · Anatomía</div>
+  <h2>Se entrega como el resto del código</h2>
+  <div class="flow">
+    <div class="node">Definición del flujo en el repositorio</div><div class="arrow">→</div>
+    <div class="node">Revisión de cambios</div><div class="arrow">→</div>
+    <div class="node">Pipeline dev → prod con diff</div><div class="arrow">→</div>
+    <div class="node">Aprobación registrada</div>
+  </div>
+  <div class="cols c2 step" style="flex:none">
+    <div class="card"><h3 class="accent">Versionado</h3><p class="small">Prompt, herramientas y runbooks permitidos.</p></div>
+    <div class="card"><h3 class="bad">Antipatrón común</h3><p class="small">Prompt en un notebook, API key en una variable de entorno, y una persona que cambia cualquiera de los dos.</p></div>
+  </div>
+  <div class="src">Fuente: Kestra</div>
+  <aside class="notes">
+    <p>Esto es ingeniería de software clásica aplicada a un artefacto nuevo. Los prompts y las listas de herramientas son configuración con efecto en producción.</p>
+  </aside>
+</section>
+
+<!-- 23 -->
+<section class="slide" data-time="1">
+  <div class="kicker">4 · Anatomía</div>
+  <h2>Primero el proceso, luego la tecnología</h2>
+  <div class="flow">
+    <div class="node"><b>1</b>Analizar el flujo actual</div><div class="arrow">→</div>
+    <div class="node"><b>2</b>Diseñar la nueva versión</div><div class="arrow">→</div>
+    <div class="node"><b>3</b>Construir agentes, automatización e integraciones</div><div class="arrow">→</div>
+    <div class="node"><b>4</b>Monitorear, gobernar y ajustar</div>
+  </div>
+  <div class="card step"><p class="small" style="margin:0"><b class="accent">Ejemplo (Cognizant):</b> en atención al cliente, las solicitudes rutinarias las resuelve un agente y las personas se dedican a los casos que requieren juicio.</p></div>
+  <div class="src">Fuente: Cognizant, glosario "Frontier certified engineer"</div>
+  <aside class="notes">
+    <p>Este es el uso B del término. Es el que más se acerca a consultoría de procesos, con la diferencia de que el mismo perfil construye y despliega.</p>
+    <p>Cognizant añade un segundo rol, el "Frontier Business Operator", que se hace cargo cuando el sistema está en marcha.</p>
+  </aside>
+</section>
+
+<!-- 24 -->
+<section class="slide" data-time="1">
+  <div class="kicker">5 · En el desarrollo de software</div>
+  <h2>El uso D: equipos que reconstruyen su ciclo</h2>
+  <div class="cols c2">
+    <div class="card"><h3 class="bad">Síntoma</h3><p class="small">Se adoptan asistentes de código y la entrega no se acelera de forma significativa.</p></div>
+    <div class="card step hl"><h3 class="accent">Causa frecuente</h3><p class="small">Las personas siguen siendo el cuello de botella en cada paso: especificar, revisar, probar, desplegar.</p></div>
+  </div>
+  <p class="step muted small" style="margin-top:16px">Hipótesis: el modelo ya no es el factor limitante, el sistema de trabajo sí.</p>
+  <div class="src">Fuentes: Waydev, "AI SDLC"; XiaoHu.AI, "10 Principles for Multi-Agent Software Development"</div>
+  <aside class="notes">
+    <p>Fuentes con fecha reciente describen el mismo patrón. Presentarlo como hipótesis y no como ley.</p>
+  </aside>
+</section>
+
+<!-- 25 -->
+<section class="slide" data-time="1.5">
+  <div class="kicker">5 · En el desarrollo de software</div>
+  <h2>Qué cambia en cada etapa</h2>
+  <table>
+    <tr><th>Etapa</th><th>Antes</th><th>Con agentes</th></tr>
+    <tr><td>Requisitos</td><td>Texto ambiguo</td><td class="accent">Especificaciones verificables por máquina</td></tr>
+    <tr class="step"><td>Código</td><td>Se escribe</td><td>Se delega y se revisa</td></tr>
+    <tr class="step"><td>Pruebas</td><td>Red de seguridad</td><td class="accent">Es lo que permite confiar en el agente</td></tr>
+    <tr class="step"><td>Revisión</td><td>Una persona lee todo</td><td>Revisión por riesgo, con evidencia adjunta</td></tr>
+    <tr class="step"><td>Despliegue</td><td>Pipeline</td><td>Pipeline con barreras y reversión</td></tr>
+  </table>
+  <div class="src">Síntesis propia, coherente con las fuentes de la diapositiva anterior</div>
+  <aside class="notes">
+    <p>Aclarar que esta tabla es mía, no de una fuente. Es un modelo mental, no un hallazgo empírico.</p>
+    <p>Punto fuerte: las pruebas y la verificación pasan de "buena práctica" a "condición para delegar".</p>
+  </aside>
+</section>
+
+<!-- 26 -->
+<section class="slide" data-time="1">
+  <div class="kicker">5 · En el desarrollo de software</div>
+  <h2>La misma prueba, aplicada al código</h2>
+  <div class="cols c2">
+    <div class="card" style="border-color:var(--accent2)"><h3 class="accent2">Delegable</h3><ul class="small"><li>Refactors con buena cobertura</li><li>Migraciones mecánicas</li><li>Pruebas y documentación</li></ul></div>
+    <div class="card" style="border-color:var(--warn)"><h3 class="warn">Con control</h3><ul class="small"><li>Cambios de autenticación y permisos</li><li>Migraciones de datos</li><li>Despliegue a producción</li></ul></div>
+  </div>
+  <p class="step muted small" style="margin-top:16px">Mismo criterio: ¿quién se entera, qué tan rápido, cuánto cuesta deshacer?</p>
+  <aside class="notes">
+    <p>Ejemplos míos para ilustrar. Pedirle a la audiencia que proponga un cuarto ejemplo en cada columna.</p>
+  </aside>
+</section>
+
+<!-- 27 -->
+<section class="slide" data-time="1">
+  <div class="kicker">6 · Carrera y habilidades</div>
+  <h2>Cómo se distingue de los roles vecinos</h2>
+  <table style="font-size:20px">
+    <tr><th>Rol</th><th>Es dueño de</th><th>No es dueño de</th></tr>
+    <tr><td>ML engineer</td><td>Modelos: entrenamiento, evaluación, serving, RAG</td><td>El proceso de negocio</td></tr>
+    <tr class="step"><td>Ingeniero de software</td><td>Código de la aplicación</td><td>Coordinación entre sistemas y aprobaciones</td></tr>
+    <tr class="step"><td>Plataforma / DevOps</td><td>Infraestructura, CI/CD, fiabilidad</td><td>Qué corre encima y por qué</td></tr>
+    <tr class="step"><td>Prompt engineer</td><td>Las instrucciones al modelo</td><td>Todo lo posterior a la respuesta</td></tr>
+    <tr class="step hl"><td><b>Frontier engineer</b></td><td>El proceso completo: dónde actúan agentes, dónde deciden personas, cómo se gobierna</td><td>El modelo en sí</td></tr>
+  </table>
+  <div class="src">Fuente: Kestra (tabla adaptada)</div>
+  <aside class="notes">
+    <p>El frontier engineer es dueño de las líneas entre los demás y de los contratos que las cruzan.</p>
+    <p>No reemplaza a ningún rol; es el pegamento. En equipos pequeños, una misma persona puede cubrir varios.</p>
+  </aside>
+</section>
+
+<!-- 28 -->
+<section class="slide" data-time="1">
+  <div class="kicker">6 · Carrera y habilidades</div>
+  <h2>Perfil: ingeniería más oficio</h2>
+  <div class="cols c3">
+    <div class="card"><h3>Técnico</h3><ul class="small"><li>Sistemas distribuidos</li><li>APIs y esquemas</li><li>Evals y observabilidad</li><li>Seguridad y permisos</li></ul></div>
+    <div class="card step"><h3>De proceso</h3><ul class="small"><li>Mapear flujos</li><li>Modelar riesgo</li><li>Gobernanza</li></ul></div>
+    <div class="card step"><h3>Humano</h3><ul class="small"><li>Escuchar a quien opera</li><li>Gestión del cambio</li><li>Comunicar límites</li></ul></div>
+  </div>
+  <aside class="notes">
+    <p>La parte humana es la que más se subestima. Si las personas no adoptan el flujo, no importa lo bien diseñado que esté.</p>
+    <p>Microsoft mide comportamientos concretos en sus "Frontier Professionals": usar agentes en trabajo de varios pasos, rediseñar flujos de forma rutinaria y crear estándares compartidos.</p>
+  </aside>
+</section>
+
+<!-- 29 -->
+<section class="slide" data-time="1.5">
+  <div class="kicker">6 · Críticas</div>
+  <h2>Con espíritu crítico</h2>
+  <div class="cols c2">
+    <div class="card"><h3 class="warn">Etiqueta de moda</h3><p class="small">Si es un cambio de nombre para FDE, aporta poco. Pregunte qué hace la persona, no cómo se llama el puesto.</p></div>
+    <div class="card step"><h3 class="warn">Metas vs. talento</h3><p class="small">Los objetivos de contratación de miles de ingenieros contrastan con una oferta de talento mucho menor, según Scaler.</p></div>
+    <div class="card step"><h3 class="warn">Sin definición estándar</h3><p class="small">Cada empresa lo define a su conveniencia comercial.</p></div>
+    <div class="card step"><h3 class="warn">Responsabilidad difusa</h3><p class="small">"El agente lo decidió" no es un dueño. Siempre debe haber una persona responsable.</p></div>
+  </div>
+  <div class="src">Fuente: Scaler, "Indian IT FDE race"</div>
+  <aside class="notes">
+    <p>Momento para ser honesto: parte del uso del término es marketing. Eso no invalida la disciplina de fondo, pero sí exige leer las ofertas con cuidado.</p>
+  </aside>
+</section>
+
+<!-- 30 -->
+<section class="slide" data-time="1">
+  <div class="kicker">6 · Cómo empezar</div>
+  <h2>Cinco prácticas para el lunes</h2>
+  <ul>
+    <li><b class="accent">Mapea</b> un proceso real y marca cada paso: agente, fijo o persona.</li>
+    <li class="step"><b class="accent">Define contratos</b> con esquemas validados entre pasos.</li>
+    <li class="step"><b class="accent">Limita</b> las herramientas del agente al mínimo necesario.</li>
+    <li class="step"><b class="accent">Registra</b> cada ejecución en un solo lugar.</li>
+    <li class="step"><b class="accent">Versiona</b> prompts, herramientas y flujos como código.</li>
+  </ul>
+  <aside class="notes">
+    <p>Cierre práctico antes del ejercicio. Cada punto se relaciona con una diapositiva anterior.</p>
+  </aside>
+</section>
+
+<!-- 31 -->
+<section class="slide" data-time="4">
+  <div class="kicker">Ejercicio · 5 minutos</div>
+  <h2>Mapeemos un proceso</h2>
+  <p class="big">Proceso: <span class="accent">aprobar un reembolso de cliente</span>.</p>
+  <ol class="small">
+    <li>Listen los pasos (recibir solicitud, verificar compra, evaluar política, decidir, pagar, notificar).</li>
+    <li class="step">Marquen cada uno: <span class="accent2">agente</span>, <span class="warn">fijo</span> o <span class="accent">persona</span>.</li>
+    <li class="step">Apliquen la prueba: ¿quién se entera, qué tan rápido, cuánto cuesta deshacer?</li>
+    <li class="step">Definan el contrato entre "evaluar" y "pagar".</li>
+  </ol>
+  <aside class="notes">
+    <p>Dinámica en grupos pequeños o en voz alta. Respuesta orientativa: recibir, verificar compra y evaluar política pueden ser agénticos; decidir por encima de cierto monto lleva persona; pagar es determinista y debe ser idempotente (no pagar dos veces); notificar es fijo.</p>
+    <p>Punto de discusión: ¿dónde fijarían el umbral de monto para exigir aprobación humana, y con qué evidencia lo moverían?</p>
+    <p>Si falta tiempo, reducir a 3 minutos y hacerlo solo con las primeras dos instrucciones.</p>
+  </aside>
+</section>
+
+<!-- 32 -->
+<section class="slide center" data-time="1">
+  <div class="kicker">Conclusiones</div>
+  <h2>Qué nos llevamos</h2>
+  <ul style="text-align:left; max-width:1000px">
+    <li><b>FDE</b> es una modalidad: embebido y responsable del resultado.</li>
+    <li class="step"><b>Frontier engineering</b> es una materia: la frontera entre agentes, código fijo y personas.</li>
+    <li class="step">Se solapan, pero el término se usa con sentidos distintos. Pregunta qué hace la persona.</li>
+    <li class="step"><span class="accent">La frontera se mueve con evidencia, no con entusiasmo.</span></li>
+  </ul>
+  <aside class="notes">
+    <p>Repetir la respuesta a la pregunta del título en una frase: ingeniería de frontera es diseñar y operar el límite entre lo que el modelo hace y lo que la organización le permite hacer.</p>
+  </aside>
+</section>
+
+<!-- 33 -->
+<section class="slide" data-time="0">
+  <div class="kicker">Referencias</div>
+  <h2>Fuentes</h2>
+  <ul class="small" style="font-size:19px">
+    <li><a href="https://kestra.io/blogs/what-is-a-frontier-engineer" style="color:var(--accent)">Kestra · What Is a Frontier Engineer</a></li>
+    <li><a href="https://www.cognizant.com/us/en/glossary/frontier-certified-engineer" style="color:var(--accent)">Cognizant · Frontier certified engineer</a></li>
+    <li><a href="https://blog.palantir.com/dev-versus-delta-demystifying-engineering-roles-at-palantir-ad44c2a6e87" style="color:var(--accent)">Palantir · Dev versus Delta</a></li>
+    <li><a href="https://www.idc.com/resource-center/definitions/what-is-forward-deployed-engineering/" style="color:var(--accent)">IDC · What Is Forward-Deployed Engineering?</a></li>
+    <li><a href="https://joinplank.com/forward-deployed-engineer" style="color:var(--accent)">Plank · FDE: Definition and Origin</a></li>
+    <li><a href="https://www.scaler.com/topics/indian-it-fde-race/" style="color:var(--accent)">Scaler · TCS, Cognizant, Infosys y el rebrand a "Frontier Engineers"</a></li>
+    <li><a href="https://www.scaler.com/topics/aws-forward-deployed-engineer/" style="color:var(--accent)">Scaler · AWS Forward Deployed Engineer</a></li>
+    <li><a href="https://waydev.co/fr/the-ai-sdlc-what-frontier-engineering-teams-do-differently/" style="color:var(--accent)">Waydev · AI SDLC</a></li>
+    <li><a href="https://azureauthority.substack.com/p/the-rise-of-the-forward-deployed-engineer-history-myths-and-why-it-s-back" style="color:var(--accent)">Azure Authority · The Rise of the FDE</a></li>
+    <li><a href="https://xiaohu.ai/en/article/frontier-engineering/" style="color:var(--accent)">XiaoHu.AI · 10 Principles for Multi-Agent Software Development</a></li>
+  </ul>
+  <aside class="notes"><p>Aviso: varias fuentes son blogs o agregadores de proveedores con interés comercial. Las cifras conviene verificarlas antes de reutilizarlas.</p></aside>
+</section>
+
+<!-- 34 -->
+<section class="slide center" data-time="3">
+  <h1>¿Preguntas?</h1>
+  <p class="big accent">¿Dónde está la frontera en tu organización?</p>
+  <aside class="notes">
+    <p>Reservar unos 4 minutos. Preguntas semilla si nadie arranca: ¿qué paso de su flujo actual nunca delegarían a un agente? ¿Quién es hoy el dueño de las líneas entre equipos?</p>
+  </aside>
+</section>
+
+</div></div>
+
+<div id="hud"><div id="bar"></div></div>
+<div id="counter"></div>
+<div id="timer"></div>
+<div id="notes"></div>
+<div id="overview"></div>
+<script src="deck.js"></script>
+</body>
+</html>
