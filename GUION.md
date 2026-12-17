@@ -14,7 +14,7 @@ Mi objetivo es que salgan de aquí pudiendo contestar tres preguntas: qué es, s
 ## 2. Alex
 *Acerca de mí* · 1 min (acumulado 2)
 
-Soy Alex, DevOps Lead en KMMX. Trabajo con Kubernetes, AWS, CI/CD y Terraform, y participo en comunidades como AWS Community Builder e IBM Champion.
+Soy Alex, DevOps Lead y Platform Engineer. Trabajo con Kubernetes, AWS, CI/CD y Terraform, y participo en comunidades como Kiro Ambassador, AWS Community Builder e IBM Champion.
 
 Les cuento esto porque mi mirada es la de operación y entrega: la parte donde el código tiene que llegar a producción y mantenerse vivo. Y de eso va esta charla, de qué pasa cuando metemos agentes de IA en ese camino.
 
@@ -542,7 +542,7 @@ Eso es todo de mi parte. Abrimos preguntas.
 ## 48. Gracias
 ** · 0 min (acumulado 63)
 
-Muchas gracias. Mi correo es mercadoalex arroba gmail punto com, y encuentran el resto en GitHub, mercadoalex, y en kmmx.mx. Con gusto sigo la conversación.
+Muchas gracias. Mi correo es mercadoalex arroba gmail punto com, y encuentran el resto en GitHub, mercadoalex, y en mi blog de Medium, arroba alexmarket. Con gusto sigo la conversación.
 
 > **Tip:** Deja esta lámina visible durante las preguntas finales y el cierre.
 
