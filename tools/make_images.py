@@ -163,31 +163,6 @@ def fde():
     save('fde', svg(b))
 
 
-# 6 · evolucion: monolito → SPA/API → servicios → full-stack
-def evolucion():
-    b = f'<path d="M80 600H1200" stroke="{LINE}" stroke-width="5"/>'
-    x = 70
-    # monolito
-    b += f'<rect x="{x + 40}" y="330" width="170" height="250" rx="14" fill="{CARD}" stroke="{BLUE}" stroke-width="8"/>' + txt(x + 125, 470, 'APP', 50, BLUE)
-    # spa + api
-    x2 = 380
-    b += f'<rect x="{x2}" y="400" width="110" height="180" rx="12" fill="{CARD}" stroke="{GREEN}" stroke-width="8"/><rect x="{x2 + 150}" y="400" width="110" height="180" rx="12" fill="{CARD}" stroke="{BLUE}" stroke-width="8"/><path d="M{x2 + 112} 490H{x2 + 148}" stroke="{AMBER}" stroke-width="7"/>'
-    b += txt(x2 + 55, 500, 'UI', 40, GREEN) + txt(x2 + 205, 500, 'API', 40, BLUE)
-    # servicios
-    x3 = 720
-    for i in range(3):
-        for j in range(3):
-            b += f'<rect x="{x3 + i * 85}" y="{320 + j * 90}" width="68" height="68" rx="12" fill="{CARD}" stroke="{BLUE if (i + j) % 2 else GREEN}" stroke-width="6"/>'
-    # full-stack
-    x4 = 1010
-    for k, c in enumerate([GREEN, BLUE, AMBER]):
-        b += f'<rect x="{x4}" y="{340 + k * 82}" width="190" height="64" rx="16" fill="{CARD}" stroke="{c}" stroke-width="7"/>'
-    for cx, t in [(x + 125, 'MONOLITO'), (x2 + 130, 'SPA + API'), (x3 + 110, 'SERVICIOS'), (x4 + 95, 'FULL-STACK')]:
-        b += txt(cx, 670, t, 38, MUTED)
-    b += txt(640, 150, 'Cada salto resolvió un problema y creó otro', 50, FG, weight=600)
-    save('evolucion', svg(b))
-
-
 # 7 · replit: una instrucción no es un permiso
 def replit():
     b = robot(210, 380, BLUE, 1.5)
@@ -269,5 +244,5 @@ def ejercicio():
 
 
 if __name__ == '__main__':
-    for fn in (portada, pilotos, frontera, palantir, fde, evolucion, replit, moltbook, clinejection, incidentes, kiro, ejercicio):
+    for fn in (portada, pilotos, frontera, palantir, fde, replit, moltbook, clinejection, incidentes, kiro, ejercicio):
         fn()
