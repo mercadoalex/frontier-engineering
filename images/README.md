@@ -1,5 +1,7 @@
 # Imágenes de la presentación
 
+Las 13 imágenes actuales son ilustraciones vectoriales originales (SVG), generadas con `tools/make_images.py`; no incluyen logos ni capturas de terceros. `qr.svg` apunta a la presentación publicada (https://mercadoalex.github.io/frontier-engineering/). Para reemplazar una, copia tu propio archivo (jpg, png o webp) con el mismo nombre y **borra el `.svg`**: se busca primero jpg, luego png, webp, svg y jpeg, así que un jpg o png ya tiene prioridad sobre el svg.
+
 Coloca aquí los archivos con estos nombres (jpg, png, webp o svg). Aparecen solos, sin editar el HTML.
 Proporción recomendada 16:9 (por ejemplo 1280×720). Usa solo imágenes propias, con licencia o con permiso de uso (logos, capturas de terceros, etc.).
 
@@ -20,3 +22,7 @@ Proporción recomendada 16:9 (por ejemplo 1280×720). Usa solo imágenes propias
 | `qr` | Gracias | Código QR de contacto |
 
 En la presentación, la tecla **P** oculta los recuadros vacíos.
+
+## Regenerar
+- Ilustraciones: `python3 tools/make_images.py`.
+- QR (necesita Node): `npm i qrcode` en una carpeta temporal y `QRCode.toString(url,{type:'svg',margin:2,errorCorrectionLevel:'M'})`, guardando el resultado en `images/qr.svg`.

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Inter, 'Segoe UI', system-ui, Roboto, sans-serif">
+<defs>
+  <radialGradient id="bg" cx="80%" cy="-10%" r="120%"><stop offset="0" stop-color="#1b2a5c"/><stop offset=".6" stop-color="#0b1020"/></radialGradient>
+  <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa6c7"/></marker>
+</defs>
+<rect width="1280" height="720" fill="url(#bg)"/>
+<path d="M100 560 C 260 560, 330 220, 500 220 C 640 220, 640 560, 760 580 C 900 600, 980 240, 1180 170" fill="none" stroke="#6ee7b7" stroke-width="12" stroke-linecap="round"/><path d="M560 330 C 640 400, 640 560, 760 580 C 820 590, 860 560, 880 500 Z" fill="#f87171" opacity=".25"/><path d="M100 700H1180" stroke="#26325c" stroke-width="4"/><circle cx="190" cy="520" r="20" fill="#60a5fa" filter="url(#glow)"/><text x="190" y="620" font-size="54" font-weight="700" fill="#60a5fa" text-anchor="middle" >DEMO</text><circle cx="500" cy="220" r="20" fill="#60a5fa" filter="url(#glow)"/><text x="500" y="180" font-size="54" font-weight="700" fill="#60a5fa" text-anchor="middle" >PILOTO</text><circle cx="760" cy="580" r="20" fill="#f87171" filter="url(#glow)"/><text x="760" y="670" font-size="54" font-weight="700" fill="#f87171" text-anchor="middle" >VALLE</text><circle cx="1180" cy="170" r="20" fill="#6ee7b7" filter="url(#glow)"/><text x="1030" y="130" font-size="54" font-weight="700" fill="#6ee7b7" text-anchor="middle" >PRODUCCIÓN</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Inter, 'Segoe UI', system-ui, Roboto, sans-serif">
+<defs>
+  <radialGradient id="bg" cx="80%" cy="-10%" r="120%"><stop offset="0" stop-color="#1b2a5c"/><stop offset=".6" stop-color="#0b1020"/></radialGradient>
+  <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa6c7"/></marker>
+</defs>
+<rect width="1280" height="720" fill="url(#bg)"/>
+<ellipse cx="640" cy="400" rx="330" ry="150" fill="#121a33" stroke="#26325c" stroke-width="6"/><circle cx="300" cy="252.5" r="32.3" fill="#9aa6c7"/><path d="M241.1 366.5 Q241.1 294.3 300 294.3 Q358.9 294.3 358.9 366.5z" fill="#9aa6c7"/><circle cx="480" cy="142.5" r="32.3" fill="#9aa6c7"/><path d="M421.1 256.5 Q421.1 184.3 480 184.3 Q538.9 184.3 538.9 256.5z" fill="#9aa6c7"/><circle cx="800" cy="142.5" r="32.3" fill="#9aa6c7"/><path d="M741.1 256.5 Q741.1 184.3 800 184.3 Q858.9 184.3 858.9 256.5z" fill="#9aa6c7"/><circle cx="980" cy="252.5" r="32.3" fill="#9aa6c7"/><path d="M921.1 366.5 Q921.1 294.3 980 294.3 Q1038.9 294.3 1038.9 366.5z" fill="#9aa6c7"/><circle cx="640" cy="462.5" r="39.099999999999994" fill="#6ee7b7"/><path d="M568.7 600.5 Q568.7 513.1 640 513.1 Q711.3 513.1 711.3 600.5z" fill="#6ee7b7"/><circle cx="640" cy="508.5" r="135.7" fill="none" stroke="#6ee7b7" stroke-width="4" stroke-dasharray="10 10" opacity=".7"/><rect x="595" y="525" width="90" height="56" rx="8" fill="#0b1020" stroke="#6ee7b7" stroke-width="6"/><path d="M575 598H705" stroke="#6ee7b7" stroke-width="8" stroke-linecap="round"/><text x="640" y="690" font-size="44" font-weight="700" fill="#6ee7b7" text-anchor="middle" >FDE · embebido con el equipo</text>
+</svg>

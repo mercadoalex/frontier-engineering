@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" font-family="Inter, 'Segoe UI', system-ui, Roboto, sans-serif">
+<defs>
+  <radialGradient id="bg" cx="80%" cy="-10%" r="120%"><stop offset="0" stop-color="#1b2a5c"/><stop offset=".6" stop-color="#0b1020"/></radialGradient>
+  <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9aa6c7"/></marker>
+</defs>
+<rect width="1280" height="720" fill="url(#bg)"/>
+<circle cx="470" cy="360" r="270" fill="#60a5fa" opacity=".22" stroke="#60a5fa" stroke-width="8"/><circle cx="720" cy="360" r="190" fill="#6ee7b7" opacity=".25" stroke="#6ee7b7" stroke-width="8"/><path d="M720 170 A190 190 0 0 0 720 550" fill="none" stroke="#fbbf24" stroke-width="12" stroke-dasharray="22 14" filter="url(#glow)"/><text x="330" y="350" font-size="64" font-weight="700" fill="#60a5fa" text-anchor="middle" >PUEDE</text><text x="330" y="420" font-size="40" font-weight="500" fill="#9aa6c7" text-anchor="middle" >el modelo</text><text x="850" y="350" font-size="64" font-weight="700" fill="#6ee7b7" text-anchor="middle" >PERMITE</text><text x="850" y="420" font-size="40" font-weight="500" fill="#9aa6c7" text-anchor="middle" >la organización</text><text x="640" y="95" font-size="48" font-weight="700" fill="#fbbf24" text-anchor="middle" >FRONTERA</text><path d="M640 120V210" stroke="#fbbf24" stroke-width="6" marker-end="url(#arr)"/>
+</svg>
